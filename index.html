@@ -1,0 +1,2708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Mastery Program · B2–C1</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --paper: #faf6ef;
+    --cream: #f2ead8;
+    --gold: #c8923a;
+    --gold-light: #e8b96a;
+    --red: #b03a2e;
+    --green: #2e7d52;
+    --green-light: #e8f5ee;
+    --red-light: #fdf0ee;
+    --blue: #1a4a7a;
+    --blue-light: #e8f0fa;
+    --border: #d4c9b0;
+    --muted: #7a6e5e;
+    --shadow: rgba(26,18,8,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lora', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px; right: -60px;
+    height: 120px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(200,146,58,0.3) 0%, transparent 70%);
+  }
+  .header-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  header h1 em {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+  header p {
+    font-size: 1rem;
+    color: rgba(250,246,239,0.7);
+    max-width: 520px;
+    margin: 0.6rem auto 0;
+    line-height: 1.6;
+  }
+  .level-badge {
+    display: inline-flex;
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+  }
+  .badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+  }
+  .badge-b2 { background: rgba(200,146,58,0.25); color: var(--gold-light); border: 1px solid rgba(200,146,58,0.4); }
+  .badge-c1 { background: rgba(200,146,58,0.5); color: var(--gold-light); border: 1px solid rgba(200,146,58,0.7); }
+
+  /* ── PROGRESS BAR ── */
+  .progress-strip {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .progress-strip span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  .progress-strip strong { color: var(--ink); }
+  .prog-bar-wrap {
+    flex: 1; min-width: 200px; max-width: 400px;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .prog-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    padding: 1.5rem 2rem 0;
+    max-width: 960px;
+    margin: 0 auto;
+    overflow-x: auto;
+    border-bottom: none;
+  }
+  .tab-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.7rem 1.2rem;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    background: var(--cream);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    border-radius: 4px 4px 0 0;
+    margin-right: 3px;
+  }
+  .tab-btn:hover { background: var(--paper); color: var(--ink); }
+  .tab-btn.active {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--border);
+    border-bottom-color: var(--paper);
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+  }
+  .tab-btn .tab-icon { margin-right: 0.4rem; }
+  .tab-btn .tab-score {
+    display: inline-block;
+    background: var(--gold);
+    color: white;
+    font-size: 0.65rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 10px;
+    margin-left: 0.4rem;
+  }
+
+  /* ── MAIN CONTENT ── */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+    border: 1px solid var(--border);
+    border-top: none;
+    background: var(--paper);
+    position: relative;
+    z-index: 0;
+  }
+
+  .exam-section { display: none; padding: 2rem 0; }
+  .exam-section.active { display: block; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--border);
+    line-height: 1;
+    font-style: italic;
+    flex-shrink: 0;
+  }
+  .section-meta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 0.3rem;
+  }
+  .section-meta p {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .section-meta .level-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    padding: 0.2rem 0.6rem;
+    background: var(--ink);
+    color: var(--gold-light);
+    letter-spacing: 0.12em;
+    border-radius: 2px;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── INSTRUCTIONS BOX ── */
+  .instructions {
+    background: var(--blue-light);
+    border-left: 3px solid var(--blue);
+    padding: 1rem 1.2rem;
+    margin-bottom: 2rem;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.9rem;
+    color: var(--blue);
+    line-height: 1.6;
+  }
+  .instructions strong { color: var(--blue); }
+
+  /* ── QUESTION CARD ── */
+  .question-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.8rem;
+    margin-bottom: 1.5rem;
+    transition: box-shadow 0.2s;
+    position: relative;
+  }
+  .question-card:hover { box-shadow: 0 4px 16px var(--shadow); }
+  .question-card.answered { border-color: var(--border); }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .q-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: white;
+    background: var(--ink);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+  }
+  .q-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .question-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+    color: var(--ink);
+  }
+  .question-text .blank {
+    display: inline-block;
+    min-width: 80px;
+    border-bottom: 2px solid var(--gold);
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    padding: 0 0.3rem;
+  }
+  .question-text em {
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  /* ── OPTIONS ── */
+  .options { display: flex; flex-direction: column; gap: 0.6rem; }
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+    font-family: 'Lora', serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    width: 100%;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: #fffdf7;
+  }
+  .option-btn .opt-letter {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: 0;
+    transition: all 0.15s;
+  }
+  .option-btn:hover:not(:disabled) .opt-letter {
+    background: var(--gold);
+    color: white;
+  }
+  .option-btn.selected {
+    border-color: var(--gold);
+    background: #fffdf7;
+  }
+  .option-btn.selected .opt-letter {
+    background: var(--gold);
+    color: white;
+  }
+  .option-btn.correct {
+    border-color: var(--green);
+    background: var(--green-light);
+  }
+  .option-btn.correct .opt-letter {
+    background: var(--green);
+    color: white;
+  }
+  .option-btn.wrong {
+    border-color: var(--red);
+    background: var(--red-light);
+  }
+  .option-btn.wrong .opt-letter {
+    background: var(--red);
+    color: white;
+  }
+  .option-btn:disabled { cursor: default; }
+
+  /* ── TEXT INPUT ── */
+  .text-input-wrap {
+    display: flex; gap: 0.8rem; align-items: stretch;
+  }
+  .text-input {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    font-family: 'Lora', serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: white;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .text-input:focus { border-color: var(--gold); }
+  .text-input.correct-input { border-color: var(--green); background: var(--green-light); }
+  .text-input.wrong-input { border-color: var(--red); background: var(--red-light); }
+
+  /* ── FEEDBACK BOX ── */
+  .feedback-box {
+    display: none;
+    margin-top: 1rem;
+    padding: 1rem 1.2rem;
+    border-radius: 4px;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    animation: slideDown 0.25s ease;
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .feedback-box.show { display: block; }
+  .feedback-box.fb-correct {
+    background: var(--green-light);
+    border-left: 3px solid var(--green);
+    color: #1d5c3a;
+  }
+  .feedback-box.fb-wrong {
+    background: var(--red-light);
+    border-left: 3px solid var(--red);
+    color: #7a2d25;
+  }
+  .feedback-box .fb-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .feedback-box .fb-example {
+    margin-top: 0.6rem;
+    padding: 0.6rem 0.8rem;
+    background: rgba(255,255,255,0.6);
+    border-radius: 3px;
+    font-style: italic;
+  }
+  .feedback-box .fb-tip {
+    margin-top: 0.5rem;
+    font-size: 0.83rem;
+    opacity: 0.85;
+  }
+
+  /* ── CHECK BUTTON ── */
+  .check-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0.65rem 1.4rem;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: 3px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .check-btn:hover { background: var(--gold); }
+  .check-btn:disabled { opacity: 0.4; cursor: default; }
+
+  /* ── SCORE CARD ── */
+  .score-section {
+    display: none;
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+  .score-section.show { display: block; }
+  .score-ring {
+    width: 140px; height: 140px;
+    margin: 0 auto 1.5rem;
+    position: relative;
+  }
+  .score-ring svg { transform: rotate(-90deg); }
+  .score-ring .score-text {
+    position: absolute;
+    inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    transform: none;
+  }
+  .score-ring .score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .score-ring .score-denom {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .score-grade {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-style: italic;
+    margin-bottom: 0.5rem;
+  }
+  .score-msg {
+    font-size: 0.95rem;
+    color: var(--muted);
+    max-width: 400px;
+    margin: 0 auto 2rem;
+    line-height: 1.6;
+  }
+
+  /* ── EXAM SUBMIT BTN ── */
+  .exam-submit-btn {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    background: var(--ink);
+    color: var(--gold-light);
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 2rem;
+  }
+  .exam-submit-btn:hover {
+    background: transparent;
+    color: var(--ink);
+  }
+  .exam-submit-btn:disabled { opacity: 0.4; cursor: default; }
+
+  /* ── RESET BTN ── */
+  .reset-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.6rem;
+    background: transparent;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.2s;
+    margin-top: 1rem;
+  }
+  .reset-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+  /* ── VIDEO SECTION ── */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+  }
+  .video-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+    background: white;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .video-card:hover {
+    box-shadow: 0 6px 20px var(--shadow);
+    transform: translateY(-2px);
+  }
+  .video-thumb {
+    aspect-ratio: 16/9;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .video-thumb img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.75;
+  }
+  .play-icon {
+    position: absolute;
+    width: 44px; height: 44px;
+    background: rgba(200,146,58,0.9);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    padding-left: 3px;
+  }
+  .video-info {
+    padding: 0.9rem 1rem;
+  }
+  .video-channel {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .video-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 0.3rem;
+  }
+  .video-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── DIVIDER ── */
+  .ornament {
+    text-align: center;
+    color: var(--border);
+    font-size: 1.2rem;
+    margin: 2rem 0;
+    letter-spacing: 0.5rem;
+  }
+
+  /* ── READING PASSAGE ── */
+  .reading-passage {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.8rem;
+    margin-bottom: 2rem;
+  }
+  .reading-passage h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+  }
+  .reading-passage .passage-source {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .reading-passage p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+  }
+  .reading-passage p:last-child { margin-bottom: 0; }
+
+  /* ── DASHBOARD ── */
+  .dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .dash-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem;
+    text-align: center;
+    transition: box-shadow 0.2s;
+  }
+  .dash-card:hover { box-shadow: 0 4px 12px var(--shadow); }
+  .dash-card .dash-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+  .dash-card .dash-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .dash-card .dash-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+  .dash-card .dash-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  /* ── HOME SCREEN ── */
+  .home-hero {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+  }
+  .home-hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+    font-style: italic;
+  }
+  .home-hero p {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+  .exam-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.2rem;
+    margin-top: 2rem;
+    text-align: left;
+  }
+  .exam-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .exam-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.2s;
+    transform-origin: left;
+  }
+  .exam-card:hover { box-shadow: 0 6px 20px var(--shadow); transform: translateY(-2px); }
+  .exam-card:hover::after { transform: scaleX(1); }
+  .exam-card .ec-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .exam-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+  }
+  .exam-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.5; }
+  .exam-card .ec-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1rem;
+  }
+  .ec-level {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    padding: 0.2rem 0.5rem;
+    background: var(--cream);
+    border-radius: 2px;
+    color: var(--muted);
+  }
+  .ec-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold);
+  }
+  .ec-done {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    padding: 0.2rem 0.5rem;
+    background: var(--green-light);
+    border-radius: 2px;
+    color: var(--green);
+  }
+
+  /* ── SCORE BARS ── */
+  .score-breakdown {
+    max-width: 460px;
+    margin: 0 auto 2rem;
+    text-align: left;
+  }
+  .score-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.85rem;
+  }
+  .score-row .sr-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    width: 100px;
+    flex-shrink: 0;
+    color: var(--muted);
+  }
+  .sr-bar-wrap {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .sr-bar { height: 100%; border-radius: 4px; transition: width 0.6s ease 0.3s; }
+  .sr-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    width: 36px;
+    text-align: right;
+    color: var(--ink);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    main { padding: 0 1rem 3rem; }
+    .nav-tabs { padding: 1rem 1rem 0; }
+    .section-header { flex-direction: column; gap: 0.5rem; }
+    .section-number { font-size: 2rem; }
+  }
+
+  /* ── TRANSITIONS ── */
+  .exam-section {
+    animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .highlighted { background: #fff9e6; padding: 0 2px; border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">Advanced English Programme</div>
+  <h1>English <em>Mastery</em></h1>
+  <p>A structured examination series to elevate your English from B2 to C1 proficiency, with detailed feedback and expert explanations.</p>
+  <div class="level-badge">
+    <span class="badge badge-b2">B2 Upper-Intermediate</span>
+    <span class="badge badge-c1">→ C1 Advanced</span>
+  </div>
+</header>
+
+<div class="progress-strip">
+  <span>Overall Progress: <strong id="overall-progress">0 / 5 exams</strong></span>
+  <div class="prog-bar-wrap"><div class="prog-bar" id="overall-bar" style="width:0%"></div></div>
+  <span>Total Score: <strong id="total-score">—</strong></span>
+</div>
+
+<div class="nav-tabs" id="nav-tabs">
+  <button class="tab-btn active" onclick="showTab('home')" id="tab-home">🏠 Home</button>
+  <button class="tab-btn" onclick="showTab('grammar')" id="tab-grammar">✍️ Grammar</button>
+  <button class="tab-btn" onclick="showTab('vocabulary')" id="tab-vocabulary">📚 Vocabulary</button>
+  <button class="tab-btn" onclick="showTab('reading')" id="tab-reading">📖 Reading</button>
+  <button class="tab-btn" onclick="showTab('use-of-english')" id="tab-use-of-english">🔧 Use of English</button>
+  <button class="tab-btn" onclick="showTab('listening')" id="tab-listening">🎧 Listening & Video</button>
+</div>
+
+<main>
+
+<!-- ══════════════════════ HOME ══════════════════════ -->
+<section class="exam-section active" id="home">
+  <div class="home-hero">
+    <h2>Welcome to your B2–C1 journey</h2>
+    <p>This programme contains five targeted exams covering grammar, vocabulary, reading comprehension, use of English, and listening skills. Each question includes detailed feedback to help you understand not just what is correct, but <em>why</em>.</p>
+  </div>
+
+  <div class="dashboard">
+    <div class="dash-card">
+      <div class="dash-icon">📝</div>
+      <div class="dash-label">Total Questions</div>
+      <div class="dash-val">50</div>
+      <div class="dash-sub">Across 5 exams</div>
+    </div>
+    <div class="dash-card">
+      <div class="dash-icon">🎯</div>
+      <div class="dash-label">Target Level</div>
+      <div class="dash-val">C1</div>
+      <div class="dash-sub">Cambridge Advanced</div>
+    </div>
+    <div class="dash-card">
+      <div class="dash-icon">🏆</div>
+      <div class="dash-label">Exams Completed</div>
+      <div class="dash-val" id="dash-completed">0</div>
+      <div class="dash-sub">of 5 total</div>
+    </div>
+    <div class="dash-card">
+      <div class="dash-icon">⭐</div>
+      <div class="dash-label">Best Score</div>
+      <div class="dash-val" id="dash-best">—</div>
+      <div class="dash-sub">Keep practising!</div>
+    </div>
+  </div>
+
+  <div class="ornament">✦ ✦ ✦</div>
+
+  <div class="exam-cards">
+    <div class="exam-card" onclick="showTab('grammar')">
+      <div class="ec-icon">✍️</div>
+      <h3>Grammar</h3>
+      <p>Complex tenses, conditionals, passive structures, inversion, and advanced clauses.</p>
+      <div class="ec-meta">
+        <span class="ec-level">B2–C1</span>
+        <span class="ec-count" id="home-grammar-count">10 questions</span>
+      </div>
+    </div>
+    <div class="exam-card" onclick="showTab('vocabulary')">
+      <div class="ec-icon">📚</div>
+      <h3>Vocabulary</h3>
+      <p>Collocations, phrasal verbs, idiomatic expressions, and register awareness.</p>
+      <div class="ec-meta">
+        <span class="ec-level">B2–C1</span>
+        <span class="ec-count">10 questions</span>
+      </div>
+    </div>
+    <div class="exam-card" onclick="showTab('reading')">
+      <div class="ec-icon">📖</div>
+      <h3>Reading Comprehension</h3>
+      <p>Academic and literary texts with inference, attitude, and detail questions.</p>
+      <div class="ec-meta">
+        <span class="ec-level">C1</span>
+        <span class="ec-count">10 questions</span>
+      </div>
+    </div>
+    <div class="exam-card" onclick="showTab('use-of-english')">
+      <div class="ec-icon">🔧</div>
+      <h3>Use of English</h3>
+      <p>Word formation, open cloze, key word transformations (Cambridge CAE style).</p>
+      <div class="ec-meta">
+        <span class="ec-level">C1 CAE</span>
+        <span class="ec-count">10 questions</span>
+      </div>
+    </div>
+    <div class="exam-card" onclick="showTab('listening')">
+      <div class="ec-icon">🎧</div>
+      <h3>Listening & Video</h3>
+      <p>Comprehension tasks, discussion questions, and curated YouTube resources.</p>
+      <div class="ec-meta">
+        <span class="ec-level">B2–C1</span>
+        <span class="ec-count">10 questions + videos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ EXAM 1: GRAMMAR ══════════════════════ -->
+<section class="exam-section" id="grammar">
+  <div class="section-header">
+    <div class="section-number">01</div>
+    <div class="section-meta">
+      <span class="level-tag">B2 → C1 · Grammar</span>
+      <h2>Advanced Grammar</h2>
+      <p>Test your mastery of complex grammatical structures: inversion, mixed conditionals, passive constructions, subjunctive mood, and more. Each question mirrors Cambridge Advanced (CAE) exam standards.</p>
+    </div>
+  </div>
+
+  <div class="instructions">
+    <strong>Instructions:</strong> Choose the best option for each question. After selecting, click <em>Check Answer</em> to see detailed feedback. Take your time — understanding <em>why</em> is more important than speed.
+  </div>
+
+  <!-- Q1 -->
+  <div class="question-card" id="g-q1">
+    <div class="q-header">
+      <span class="q-number">Q 01</span>
+      <span class="q-type">Inversion · Formal Structures</span>
+    </div>
+    <p class="question-text">______ the full extent of the economic damage, the government would have intervened much sooner.</p>
+    <div class="options" id="g-q1-opts">
+      <button class="option-btn" onclick="selectOption('g-q1','A')"><span class="opt-letter">A</span> If they had realized</button>
+      <button class="option-btn" onclick="selectOption('g-q1','B')"><span class="opt-letter">B</span> Had they realized</button>
+      <button class="option-btn" onclick="selectOption('g-q1','C')"><span class="opt-letter">C</span> Have they realized</button>
+      <button class="option-btn" onclick="selectOption('g-q1','D')"><span class="opt-letter">D</span> They had realized</button>
+    </div>
+    <button class="check-btn" id="g-q1-btn" onclick="checkAnswer('g-q1','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="g-q1-fb"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-card" id="g-q2">
+    <div class="q-header">
+      <span class="q-number">Q 02</span>
+      <span class="q-type">Mixed Conditional</span>
+    </div>
+    <p class="question-text">If she ______ more diligently during her degree, she would be working in her field of choice now.</p>
+    <div class="options" id="g-q2-opts">
+      <button class="option-btn" onclick="selectOption('g-q2','A')"><span class="opt-letter">A</span> studied</button>
+      <button class="option-btn" onclick="selectOption('g-q2','B')"><span class="opt-letter">B</span> had studied</button>
+      <button class="option-btn" onclick="selectOption('g-q2','C')"><span class="opt-letter">C</span> would study</button>
+      <button class="option-btn" onclick="selectOption('g-q2','D')"><span class="opt-letter">D</span> studies</button>
+    </div>
+    <button class="check-btn" id="g-q2-btn" onclick="checkAnswer('g-q2','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="g-q2-fb"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-card" id="g-q3">
+    <div class="q-header">
+      <span class="q-number">Q 03</span>
+      <span class="q-type">Passive Voice · Reporting Verbs</span>
+    </div>
+    <p class="question-text">The new vaccine ______ to be highly effective against all known strains of the virus.</p>
+    <div class="options" id="g-q3-opts">
+      <button class="option-btn" onclick="selectOption('g-q3','A')"><span class="opt-letter">A</span> has reported</button>
+      <button class="option-btn" onclick="selectOption('g-q3','B')"><span class="opt-letter">B</span> is reported</button>
+      <button class="option-btn" onclick="selectOption('g-q3','C')"><span class="opt-letter">C</span> reports</button>
+      <button class="option-btn" onclick="selectOption('g-q3','D')"><span class="opt-letter">D</span> was reporting</button>
+    </div>
+    <button class="check-btn" id="g-q3-btn" onclick="checkAnswer('g-q3','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="g-q3-fb"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-card" id="g-q4">
+    <div class="q-header">
+      <span class="q-number">Q 04</span>
+      <span class="q-type">Subjunctive · Formal Suggestion</span>
+    </div>
+    <p class="question-text">The committee recommended that every employee ______ undergo a comprehensive security review.</p>
+    <div class="options" id="g-q4-opts">
+      <button class="option-btn" onclick="selectOption('g-q4','A')"><span class="opt-letter">A</span> should</button>
+      <button class="option-btn" onclick="selectOption('g-q4','B')"><span class="opt-letter">B</span> must</button>
+      <button class="option-btn" onclick="selectOption('g-q4','C')"><span class="opt-letter">C</span> will</button>
+      <button class="option-btn" onclick="selectOption('g-q4','D')"><span class="opt-letter">D</span> would</button>
+    </div>
+    <button class="check-btn" id="g-q4-btn" onclick="checkAnswer('g-q4','A')" disabled>Check Answer</button>
+    <div class="feedback-box" id="g-q4-fb"></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-card" id="g-q5">
+    <div class="q-header">
+      <span class="q-number">Q 05</span>
+      <span class="q-type">Cleft Sentence · Emphasis</span>
+    </div>
+    <p class="question-text">______ her extraordinary dedication to the project that ultimately earned her the promotion.</p>
+    <div class="options" id="g-q5-opts">
+      <button class="option-btn" onclick="selectOption('g-q5','A')"><span class="opt-letter">A</span> It was</button>
+      <button class="option-btn" onclick="selectOption('g-q5','B')"><span class="opt-letter">B</span> There was</button>
+      <button class="option-btn" onclick="selectOption('g-q5','C')"><span class="opt-letter">C</span> That was</button>
+      <button class="option-btn" onclick="selectOption('g-q5','D')"><span class="opt-letter">D</span> What was</button>
+    </div>
+    <button class="check-btn" id="g-q5-btn" onclick="checkAnswer('g-q5','A')" disabled>Check Answer</button>
+    <div class="feedback-box" id="g-q5-fb"></div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question-card" id="g-q6">
+    <div class="q-header">
+      <span class="q-number">Q 06</span>
+      <span class="q-type">Negative Inversion</span>
+    </div>
+    <p class="question-text">______ did I expect the situation to deteriorate so rapidly.</p>
+    <div class="options" id="g-q6-opts">
+      <button class="option-btn" onclick="selectOption('g-q6','A')"><span class="opt-letter">A</span> Not only</button>
+      <button class="option-btn" onclick="selectOption('g-q6','B')"><span class="opt-letter">B</span> At no point</button>
+      <button class="option-btn" onclick="selectOption('g-q6','C')"><span class="opt-letter">C</span> Little</button>
+      <button class="option-btn" onclick="selectOption('g-q6','D')"><span class="opt-letter">D</span> Hardly ever</button>
+    </div>
+    <button class="check-btn" id="g-q6-btn" onclick="checkAnswer('g-q6','C')" disabled>Check Answer</button>
+    <div class="feedback-box" id="g-q6-fb"></div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question-card" id="g-q7">
+    <div class="q-header">
+      <span class="q-number">Q 07</span>
+      <span class="q-type">Perfect Modals · Speculation</span>
+    </div>
+    <p class="question-text">The lights were on all night. Someone ______ in the building after closing time.</p>
+    <div class="options" id="g-q7-opts">
+      <button class="option-btn" onclick="selectOption('g-q7','A')"><span class="opt-letter">A</span> must have been</button>
+      <button class="option-btn" onclick="selectOption('g-q7','B')"><span class="opt-letter">B</span> should have been</button>
+      <button class="option-btn" onclick="selectOption('g-q7','C')"><span class="opt-letter">C</span> could be</button>
+      <button class="option-btn" onclick="selectOption('g-q7','D')"><span class="opt-letter">D</span> might be</button>
+    </div>
+    <button class="check-btn" id="g-q7-btn" onclick="checkAnswer('g-q7','A')" disabled>Check Answer</button>
+    <div class="feedback-box" id="g-q7-fb"></div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="question-card" id="g-q8">
+    <div class="q-header">
+      <span class="q-number">Q 08</span>
+      <span class="q-type">Relative Clause · Reduction</span>
+    </div>
+    <p class="question-text">The report, ______ largely ignored by the press, contained some truly alarming findings.</p>
+    <div class="options" id="g-q8-opts">
+      <button class="option-btn" onclick="selectOption('g-q8','A')"><span class="opt-letter">A</span> that was</button>
+      <button class="option-btn" onclick="selectOption('g-q8','B')"><span class="opt-letter">B</span> which was</button>
+      <button class="option-btn" onclick="selectOption('g-q8','C')"><span class="opt-letter">C</span> who was</button>
+      <button class="option-btn" onclick="selectOption('g-q8','D')"><span class="opt-letter">D</span> whose</button>
+    </div>
+    <button class="check-btn" id="g-q8-btn" onclick="checkAnswer('g-q8','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="g-q8-fb"></div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="question-card" id="g-q9">
+    <div class="q-header">
+      <span class="q-number">Q 09</span>
+      <span class="q-type">Causative · Have/Get</span>
+    </div>
+    <p class="question-text">Before the exhibition, the artist ______ all her paintings professionally framed.</p>
+    <div class="options" id="g-q9-opts">
+      <button class="option-btn" onclick="selectOption('g-q9','A')"><span class="opt-letter">A</span> made</button>
+      <button class="option-btn" onclick="selectOption('g-q9','B')"><span class="opt-letter">B</span> had</button>
+      <button class="option-btn" onclick="selectOption('g-q9','C')"><span class="opt-letter">C</span> let</button>
+      <button class="option-btn" onclick="selectOption('g-q9','D')"><span class="opt-letter">D</span> got</button>
+    </div>
+    <button class="check-btn" id="g-q9-btn" onclick="checkAnswer('g-q9','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="g-q9-fb"></div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="question-card" id="g-q10">
+    <div class="q-header">
+      <span class="q-number">Q 10</span>
+      <span class="q-type">Wish / If Only · Regret</span>
+    </div>
+    <p class="question-text">I wish I ______ more attention to my financial advisor's warnings last year.</p>
+    <div class="options" id="g-q10-opts">
+      <button class="option-btn" onclick="selectOption('g-q10','A')"><span class="opt-letter">A</span> paid</button>
+      <button class="option-btn" onclick="selectOption('g-q10','B')"><span class="opt-letter">B</span> had paid</button>
+      <button class="option-btn" onclick="selectOption('g-q10','C')"><span class="opt-letter">C</span> would pay</button>
+      <button class="option-btn" onclick="selectOption('g-q10','D')"><span class="opt-letter">D</span> was paying</button>
+    </div>
+    <button class="check-btn" id="g-q10-btn" onclick="checkAnswer('g-q10','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="g-q10-fb"></div>
+  </div>
+
+  <div id="grammar-score-section" class="score-section">
+    <div class="score-ring">
+      <svg width="140" height="140" viewBox="0 0 140 140">
+        <circle cx="70" cy="70" r="58" fill="none" stroke="#e8e0d0" stroke-width="10"/>
+        <circle cx="70" cy="70" r="58" fill="none" stroke="#c8923a" stroke-width="10"
+          stroke-dasharray="364" stroke-dashoffset="364" id="grammar-ring" stroke-linecap="round"/>
+      </svg>
+      <div class="score-text">
+        <span class="score-num" id="grammar-score-num">0</span>
+        <span class="score-denom">/ 10</span>
+      </div>
+    </div>
+    <div class="score-grade" id="grammar-grade"></div>
+    <div class="score-msg" id="grammar-msg"></div>
+    <button class="reset-btn" onclick="resetExam('grammar')">↺ Retake Exam</button>
+  </div>
+</section>
+
+<!-- ══════════════════════ EXAM 2: VOCABULARY ══════════════════════ -->
+<section class="exam-section" id="vocabulary">
+  <div class="section-header">
+    <div class="section-number">02</div>
+    <div class="section-meta">
+      <span class="level-tag">B2 → C1 · Vocabulary</span>
+      <h2>Vocabulary & Collocations</h2>
+      <p>Sophisticated vocabulary is what separates B2 from C1. This exam focuses on precise word choice, academic collocations, phrasal verbs with nuanced meanings, and register-appropriate language.</p>
+    </div>
+  </div>
+
+  <div class="instructions">
+    <strong>Instructions:</strong> Select the most appropriate word or phrase. Pay attention to register (formal/informal), collocation patterns, and connotation.
+  </div>
+
+  <!-- V1 -->
+  <div class="question-card" id="v-q1">
+    <div class="q-header">
+      <span class="q-number">Q 01</span>
+      <span class="q-type">Collocation · Academic</span>
+    </div>
+    <p class="question-text">The researchers ______ a thorough analysis of the data before drawing any conclusions.</p>
+    <div class="options" id="v-q1-opts">
+      <button class="option-btn" onclick="selectOption('v-q1','A')"><span class="opt-letter">A</span> made</button>
+      <button class="option-btn" onclick="selectOption('v-q1','B')"><span class="opt-letter">B</span> conducted</button>
+      <button class="option-btn" onclick="selectOption('v-q1','C')"><span class="opt-letter">C</span> did</button>
+      <button class="option-btn" onclick="selectOption('v-q1','D')"><span class="opt-letter">D</span> performed</button>
+    </div>
+    <button class="check-btn" id="v-q1-btn" onclick="checkAnswer('v-q1','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="v-q1-fb"></div>
+  </div>
+
+  <!-- V2 -->
+  <div class="question-card" id="v-q2">
+    <div class="q-header">
+      <span class="q-number">Q 02</span>
+      <span class="q-type">Phrasal Verb · Meaning</span>
+    </div>
+    <p class="question-text">After years of financial difficulty, the company finally managed to ______ and post a profit for the first time.</p>
+    <div class="options" id="v-q2-opts">
+      <button class="option-btn" onclick="selectOption('v-q2','A')"><span class="opt-letter">A</span> turn over a new leaf</button>
+      <button class="option-btn" onclick="selectOption('v-q2','B')"><span class="opt-letter">B</span> turn around</button>
+      <button class="option-btn" onclick="selectOption('v-q2','C')"><span class="opt-letter">C</span> turn up</button>
+      <button class="option-btn" onclick="selectOption('v-q2','D')"><span class="opt-letter">D</span> turn down</button>
+    </div>
+    <button class="check-btn" id="v-q2-btn" onclick="checkAnswer('v-q2','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="v-q2-fb"></div>
+  </div>
+
+  <!-- V3 -->
+  <div class="question-card" id="v-q3">
+    <div class="q-header">
+      <span class="q-number">Q 03</span>
+      <span class="q-type">Word Choice · Precision</span>
+    </div>
+    <p class="question-text">Her speech was ______ with literary allusions that most of the audience failed to appreciate.</p>
+    <div class="options" id="v-q3-opts">
+      <button class="option-btn" onclick="selectOption('v-q3','A')"><span class="opt-letter">A</span> full</button>
+      <button class="option-btn" onclick="selectOption('v-q3','B')"><span class="opt-letter">B</span> replete</button>
+      <button class="option-btn" onclick="selectOption('v-q3','C')"><span class="opt-letter">C</span> filled</button>
+      <button class="option-btn" onclick="selectOption('v-q3','D')"><span class="opt-letter">D</span> loaded</button>
+    </div>
+    <button class="check-btn" id="v-q3-btn" onclick="checkAnswer('v-q3','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="v-q3-fb"></div>
+  </div>
+
+  <!-- V4 -->
+  <div class="question-card" id="v-q4">
+    <div class="q-header">
+      <span class="q-number">Q 04</span>
+      <span class="q-type">Idiomatic Expression</span>
+    </div>
+    <p class="question-text">The new policy has ______ a great deal of controversy among academics and policymakers alike.</p>
+    <div class="options" id="v-q4-opts">
+      <button class="option-btn" onclick="selectOption('v-q4','A')"><span class="opt-letter">A</span> given rise to</button>
+      <button class="option-btn" onclick="selectOption('v-q4','B')"><span class="opt-letter">B</span> raised up</button>
+      <button class="option-btn" onclick="selectOption('v-q4','C')"><span class="opt-letter">C</span> brought up</button>
+      <button class="option-btn" onclick="selectOption('v-q4','D')"><span class="opt-letter">D</span> risen</button>
+    </div>
+    <button class="check-btn" id="v-q4-btn" onclick="checkAnswer('v-q4','A')" disabled>Check Answer</button>
+    <div class="feedback-box" id="v-q4-fb"></div>
+  </div>
+
+  <!-- V5 -->
+  <div class="question-card" id="v-q5">
+    <div class="q-header">
+      <span class="q-number">Q 05</span>
+      <span class="q-type">Register · Formal/Informal</span>
+    </div>
+    <p class="question-text">Which word best completes this formal academic sentence? "The findings of this study ______ existing theories on cognitive development."</p>
+    <div class="options" id="v-q5-opts">
+      <button class="option-btn" onclick="selectOption('v-q5','A')"><span class="opt-letter">A</span> back up</button>
+      <button class="option-btn" onclick="selectOption('v-q5','B')"><span class="opt-letter">B</span> corroborate</button>
+      <button class="option-btn" onclick="selectOption('v-q5','C')"><span class="opt-letter">C</span> prove</button>
+      <button class="option-btn" onclick="selectOption('v-q5','D')"><span class="opt-letter">D</span> show</button>
+    </div>
+    <button class="check-btn" id="v-q5-btn" onclick="checkAnswer('v-q5','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="v-q5-fb"></div>
+  </div>
+
+  <!-- V6 -->
+  <div class="question-card" id="v-q6">
+    <div class="q-header">
+      <span class="q-number">Q 06</span>
+      <span class="q-type">Connotation · Nuance</span>
+    </div>
+    <p class="question-text">The politician's response was ______, managing to answer without actually revealing any information.</p>
+    <div class="options" id="v-q6-opts">
+      <button class="option-btn" onclick="selectOption('v-q6','A')"><span class="opt-letter">A</span> economical</button>
+      <button class="option-btn" onclick="selectOption('v-q6','B')"><span class="opt-letter">B</span> evasive</button>
+      <button class="option-btn" onclick="selectOption('v-q6','C')"><span class="opt-letter">C</span> brief</button>
+      <button class="option-btn" onclick="selectOption('v-q6','D')"><span class="opt-letter">D</span> clever</button>
+    </div>
+    <button class="check-btn" id="v-q6-btn" onclick="checkAnswer('v-q6','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="v-q6-fb"></div>
+  </div>
+
+  <!-- V7 -->
+  <div class="question-card" id="v-q7">
+    <div class="q-header">
+      <span class="q-number">Q 07</span>
+      <span class="q-type">Adjective Collocation</span>
+    </div>
+    <p class="question-text">The documentary shed ______ light on the working conditions in offshore factories.</p>
+    <div class="options" id="v-q7-opts">
+      <button class="option-btn" onclick="selectOption('v-q7','A')"><span class="opt-letter">A</span> new</button>
+      <button class="option-btn" onclick="selectOption('v-q7','B')"><span class="opt-letter">B</span> sharp</button>
+      <button class="option-btn" onclick="selectOption('v-q7','C')"><span class="opt-letter">C</span> fresh</button>
+      <button class="option-btn" onclick="selectOption('v-q7','D')"><span class="opt-letter">D</span> bright</button>
+    </div>
+    <button class="check-btn" id="v-q7-btn" onclick="checkAnswer('v-q7','A')" disabled>Check Answer</button>
+    <div class="feedback-box" id="v-q7-fb"></div>
+  </div>
+
+  <!-- V8 -->
+  <div class="question-card" id="v-q8">
+    <div class="q-header">
+      <span class="q-number">Q 08</span>
+      <span class="q-type">Dependent Preposition</span>
+    </div>
+    <p class="question-text">The professor was highly critical ______ the methodology used in the preliminary study.</p>
+    <div class="options" id="v-q8-opts">
+      <button class="option-btn" onclick="selectOption('v-q8','A')"><span class="opt-letter">A</span> about</button>
+      <button class="option-btn" onclick="selectOption('v-q8','B')"><span class="opt-letter">B</span> at</button>
+      <button class="option-btn" onclick="selectOption('v-q8','C')"><span class="opt-letter">C</span> of</button>
+      <button class="option-btn" onclick="selectOption('v-q8','D')"><span class="opt-letter">D</span> for</button>
+    </div>
+    <button class="check-btn" id="v-q8-btn" onclick="checkAnswer('v-q8','C')" disabled>Check Answer</button>
+    <div class="feedback-box" id="v-q8-fb"></div>
+  </div>
+
+  <!-- V9 -->
+  <div class="question-card" id="v-q9">
+    <div class="q-header">
+      <span class="q-number">Q 09</span>
+      <span class="q-type">Adverb · Intensifier</span>
+    </div>
+    <p class="question-text">The negotiations were ______ complex, involving representatives from over forty nations.</p>
+    <div class="options" id="v-q9-opts">
+      <button class="option-btn" onclick="selectOption('v-q9','A')"><span class="opt-letter">A</span> highly</button>
+      <button class="option-btn" onclick="selectOption('v-q9','B')"><span class="opt-letter">B</span> very</button>
+      <button class="option-btn" onclick="selectOption('v-q9','C')"><span class="opt-letter">C</span> strongly</button>
+      <button class="option-btn" onclick="selectOption('v-q9','D')"><span class="opt-letter">D</span> deeply</button>
+    </div>
+    <button class="check-btn" id="v-q9-btn" onclick="checkAnswer('v-q9','A')" disabled>Check Answer</button>
+    <div class="feedback-box" id="v-q9-fb"></div>
+  </div>
+
+  <!-- V10 -->
+  <div class="question-card" id="v-q10">
+    <div class="q-header">
+      <span class="q-number">Q 10</span>
+      <span class="q-type">Metaphorical Language</span>
+    </div>
+    <p class="question-text">The city's infrastructure is ______ at the seams, unable to cope with the rapid population growth.</p>
+    <div class="options" id="v-q10-opts">
+      <button class="option-btn" onclick="selectOption('v-q10','A')"><span class="opt-letter">A</span> breaking</button>
+      <button class="option-btn" onclick="selectOption('v-q10','B')"><span class="opt-letter">B</span> bursting</button>
+      <button class="option-btn" onclick="selectOption('v-q10','C')"><span class="opt-letter">C</span> cracking</button>
+      <button class="option-btn" onclick="selectOption('v-q10','D')"><span class="opt-letter">D</span> splitting</button>
+    </div>
+    <button class="check-btn" id="v-q10-btn" onclick="checkAnswer('v-q10','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="v-q10-fb"></div>
+  </div>
+
+  <div id="vocabulary-score-section" class="score-section">
+    <div class="score-ring">
+      <svg width="140" height="140" viewBox="0 0 140 140">
+        <circle cx="70" cy="70" r="58" fill="none" stroke="#e8e0d0" stroke-width="10"/>
+        <circle cx="70" cy="70" r="58" fill="none" stroke="#c8923a" stroke-width="10"
+          stroke-dasharray="364" stroke-dashoffset="364" id="vocabulary-ring" stroke-linecap="round"/>
+      </svg>
+      <div class="score-text">
+        <span class="score-num" id="vocabulary-score-num">0</span>
+        <span class="score-denom">/ 10</span>
+      </div>
+    </div>
+    <div class="score-grade" id="vocabulary-grade"></div>
+    <div class="score-msg" id="vocabulary-msg"></div>
+    <button class="reset-btn" onclick="resetExam('vocabulary')">↺ Retake Exam</button>
+  </div>
+</section>
+
+<!-- ══════════════════════ EXAM 3: READING ══════════════════════ -->
+<section class="exam-section" id="reading">
+  <div class="section-header">
+    <div class="section-number">03</div>
+    <div class="section-meta">
+      <span class="level-tag">C1 · Reading Comprehension</span>
+      <h2>Reading Comprehension</h2>
+      <p>Read the passage carefully before answering the questions. C1 reading requires you to identify implied meanings, the writer's attitude, and nuanced distinctions between options.</p>
+    </div>
+  </div>
+
+  <div class="reading-passage">
+    <h3>The Paradox of Choice in the Digital Age</h3>
+    <span class="passage-source">Adapted from a contemporary essay on technology and cognition</span>
+    <p>For much of human history, scarcity was the dominant constraint on human lives. People had few options for food, few entertainment choices, and limited career paths. Psychologists once assumed that more choice invariably led to greater satisfaction. Barry Schwartz, in his seminal work, challenged this assumption with compelling empirical evidence suggesting the opposite: beyond a certain threshold, an abundance of options does not liberate us but rather paralyses us.</p>
+    <p>This "paradox of choice" has been dramatically amplified by digital technology. Streaming platforms offer tens of thousands of films; e-commerce sites present millions of products; dating apps provide an apparently infinite pool of potential partners. Consumers, far from rejoicing, frequently report heightened anxiety, decision fatigue, and a nagging sense that regardless of what they choose, something better is always just one scroll away. This phenomenon — sometimes called the "fear of missing out" — has become a defining psychological feature of contemporary life.</p>
+    <p>What is perhaps most counterintuitive is the impact on post-decision satisfaction. Research consistently demonstrates that when people choose from a smaller set of alternatives, they tend to be more satisfied with their ultimate decision. The reason lies partly in what psychologists term "counterfactual thinking" — the human tendency to mentally construct alternatives to what has occurred. The more options one has foregone, the more vivid and numerous these mental alternatives become, and the more they erode contentment with the choice actually made.</p>
+    <p>Critics of this perspective argue that the problem is not choice itself but rather our approach to it. They propose a distinction between "maximisers" — those who compulsively seek the objectively best option — and "satisficers" — those content to select any option that meets their requirements. Satisficers, the evidence suggests, navigate a world of abundant choice with relative ease and report significantly higher levels of life satisfaction. The solution, then, may lie not in restricting the menu but in cultivating the wisdom to know when "good enough" truly is.</p>
+  </div>
+
+  <!-- R1 -->
+  <div class="question-card" id="r-q1">
+    <div class="q-header"><span class="q-number">Q 01</span><span class="q-type">Main Idea</span></div>
+    <p class="question-text">What is the central argument of the passage?</p>
+    <div class="options" id="r-q1-opts">
+      <button class="option-btn" onclick="selectOption('r-q1','A')"><span class="opt-letter">A</span> Digital technology has made people's lives significantly more stressful.</button>
+      <button class="option-btn" onclick="selectOption('r-q1','B')"><span class="opt-letter">B</span> Having more choices does not necessarily lead to greater happiness.</button>
+      <button class="option-btn" onclick="selectOption('r-q1','C')"><span class="opt-letter">C</span> People should avoid using streaming and e-commerce platforms.</button>
+      <button class="option-btn" onclick="selectOption('r-q1','D')"><span class="opt-letter">D</span> Scarcity was a better condition for human wellbeing than abundance.</button>
+    </div>
+    <button class="check-btn" id="r-q1-btn" onclick="checkAnswer('r-q1','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="r-q1-fb"></div>
+  </div>
+
+  <!-- R2 -->
+  <div class="question-card" id="r-q2">
+    <div class="q-header"><span class="q-number">Q 02</span><span class="q-type">Vocabulary in Context</span></div>
+    <p class="question-text">The word "paralyses" (paragraph 1) is closest in meaning to:</p>
+    <div class="options" id="r-q2-opts">
+      <button class="option-btn" onclick="selectOption('r-q2','A')"><span class="opt-letter">A</span> frightens</button>
+      <button class="option-btn" onclick="selectOption('r-q2','B')"><span class="opt-letter">B</span> confuses</button>
+      <button class="option-btn" onclick="selectOption('r-q2','C')"><span class="opt-letter">C</span> immobilises (prevents action)</button>
+      <button class="option-btn" onclick="selectOption('r-q2','D')"><span class="opt-letter">D</span> overwhelms emotionally</button>
+    </div>
+    <button class="check-btn" id="r-q2-btn" onclick="checkAnswer('r-q2','C')" disabled>Check Answer</button>
+    <div class="feedback-box" id="r-q2-fb"></div>
+  </div>
+
+  <!-- R3 -->
+  <div class="question-card" id="r-q3">
+    <div class="q-header"><span class="q-number">Q 03</span><span class="q-type">Inference</span></div>
+    <p class="question-text">Which of the following can be inferred from paragraph 2?</p>
+    <div class="options" id="r-q3-opts">
+      <button class="option-btn" onclick="selectOption('r-q3','A')"><span class="opt-letter">A</span> FOMO is primarily a problem for younger generations.</button>
+      <button class="option-btn" onclick="selectOption('r-q3','B')"><span class="opt-letter">B</span> Digital platforms were deliberately designed to cause anxiety.</button>
+      <button class="option-btn" onclick="selectOption('r-q3','C')"><span class="opt-letter">C</span> People often feel dissatisfied even after making a choice from many options.</button>
+      <button class="option-btn" onclick="selectOption('r-q3','D')"><span class="opt-letter">D</span> FOMO only affects users of dating applications.</button>
+    </div>
+    <button class="check-btn" id="r-q3-btn" onclick="checkAnswer('r-q3','C')" disabled>Check Answer</button>
+    <div class="feedback-box" id="r-q3-fb"></div>
+  </div>
+
+  <!-- R4 -->
+  <div class="question-card" id="r-q4">
+    <div class="q-header"><span class="q-number">Q 04</span><span class="q-type">Detail</span></div>
+    <p class="question-text">According to paragraph 3, why are people less satisfied when they have more options?</p>
+    <div class="options" id="r-q4-opts">
+      <button class="option-btn" onclick="selectOption('r-q4','A')"><span class="opt-letter">A</span> They spend too long making decisions and end up exhausted.</button>
+      <button class="option-btn" onclick="selectOption('r-q4','B')"><span class="opt-letter">B</span> They imagine the unchosen alternatives more vividly, which undermines contentment.</button>
+      <button class="option-btn" onclick="selectOption('r-q4','C')"><span class="opt-letter">C</span> They feel guilty about the resources they have wasted.</button>
+      <button class="option-btn" onclick="selectOption('r-q4','D')"><span class="opt-letter">D</span> They usually make objectively worse choices when more options exist.</button>
+    </div>
+    <button class="check-btn" id="r-q4-btn" onclick="checkAnswer('r-q4','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="r-q4-fb"></div>
+  </div>
+
+  <!-- R5 -->
+  <div class="question-card" id="r-q5">
+    <div class="q-header"><span class="q-number">Q 05</span><span class="q-type">Writer's Attitude</span></div>
+    <p class="question-text">What is the writer's attitude towards the critics mentioned in the final paragraph?</p>
+    <div class="options" id="r-q5-opts">
+      <button class="option-btn" onclick="selectOption('r-q5','A')"><span class="opt-letter">A</span> Dismissive — the writer clearly disagrees with their perspective.</button>
+      <button class="option-btn" onclick="selectOption('r-q5','B')"><span class="opt-letter">B</span> Neutral to sympathetic — the writer considers their view to have some merit.</button>
+      <button class="option-btn" onclick="selectOption('r-q5','C')"><span class="opt-letter">C</span> Confused — the writer is unsure how to evaluate their claims.</button>
+      <button class="option-btn" onclick="selectOption('r-q5','D')"><span class="opt-letter">D</span> Enthusiastic — the writer strongly supports restricting consumer choice.</button>
+    </div>
+    <button class="check-btn" id="r-q5-btn" onclick="checkAnswer('r-q5','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="r-q5-fb"></div>
+  </div>
+
+  <!-- R6-R10 condensed -->
+  <div class="question-card" id="r-q6">
+    <div class="q-header"><span class="q-number">Q 06</span><span class="q-type">Reference</span></div>
+    <p class="question-text">The phrase "these mental alternatives" (paragraph 3) refers to:</p>
+    <div class="options" id="r-q6-opts">
+      <button class="option-btn" onclick="selectOption('r-q6','A')"><span class="opt-letter">A</span> Imagined versions of the choice the person actually made</button>
+      <button class="option-btn" onclick="selectOption('r-q6','B')"><span class="opt-letter">B</span> The options that were rejected in favour of the final decision</button>
+      <button class="option-btn" onclick="selectOption('r-q6','C')"><span class="opt-letter">C</span> Alternative psychological theories about choice</button>
+      <button class="option-btn" onclick="selectOption('r-q6','D')"><span class="opt-letter">D</span> Digital alternatives to physical products</button>
+    </div>
+    <button class="check-btn" id="r-q6-btn" onclick="checkAnswer('r-q6','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="r-q6-fb"></div>
+  </div>
+
+  <div class="question-card" id="r-q7">
+    <div class="q-header"><span class="q-number">Q 07</span><span class="q-type">True / False / Not Given</span></div>
+    <p class="question-text">"Barry Schwartz's research contradicted a widely-held assumption about human wellbeing." Is this statement TRUE, FALSE, or NOT GIVEN based on the text?</p>
+    <div class="options" id="r-q7-opts">
+      <button class="option-btn" onclick="selectOption('r-q7','A')"><span class="opt-letter">A</span> TRUE</button>
+      <button class="option-btn" onclick="selectOption('r-q7','B')"><span class="opt-letter">B</span> FALSE</button>
+      <button class="option-btn" onclick="selectOption('r-q7','C')"><span class="opt-letter">C</span> NOT GIVEN</button>
+    </div>
+    <button class="check-btn" id="r-q7-btn" onclick="checkAnswer('r-q7','A')" disabled>Check Answer</button>
+    <div class="feedback-box" id="r-q7-fb"></div>
+  </div>
+
+  <div class="question-card" id="r-q8">
+    <div class="q-header"><span class="q-number">Q 08</span><span class="q-type">Meaning in Context</span></div>
+    <p class="question-text">The phrase "the evidence suggests" (final paragraph) implies:</p>
+    <div class="options" id="r-q8-opts">
+      <button class="option-btn" onclick="selectOption('r-q8','A')"><span class="opt-letter">A</span> The writer is personally convinced but presents the data cautiously</button>
+      <button class="option-btn" onclick="selectOption('r-q8','B')"><span class="opt-letter">B</span> The claim is absolutely proven beyond all doubt</button>
+      <button class="option-btn" onclick="selectOption('r-q8','C')"><span class="opt-letter">C</span> The writer doubts the reliability of the data</button>
+      <button class="option-btn" onclick="selectOption('r-q8','D')"><span class="opt-letter">D</span> This is the writer's personal opinion with no supporting data</button>
+    </div>
+    <button class="check-btn" id="r-q8-btn" onclick="checkAnswer('r-q8','A')" disabled>Check Answer</button>
+    <div class="feedback-box" id="r-q8-fb"></div>
+  </div>
+
+  <div class="question-card" id="r-q9">
+    <div class="q-header"><span class="q-number">Q 09</span><span class="q-type">Application</span></div>
+    <p class="question-text">Based on the text, which person is likely to be more satisfied with their life choices?</p>
+    <div class="options" id="r-q9-opts">
+      <button class="option-btn" onclick="selectOption('r-q9','A')"><span class="opt-letter">A</span> Maria, who spends weeks researching the "objectively best" laptop before buying</button>
+      <button class="option-btn" onclick="selectOption('r-q9','B')"><span class="opt-letter">B</span> John, who buys the first laptop that meets his basic requirements</button>
+      <button class="option-btn" onclick="selectOption('r-q9','C')"><span class="opt-letter">C</span> Sara, who relies on AI to make all her decisions</button>
+      <button class="option-btn" onclick="selectOption('r-q9','D')"><span class="opt-letter">D</span> Tom, who avoids making decisions unless absolutely necessary</button>
+    </div>
+    <button class="check-btn" id="r-q9-btn" onclick="checkAnswer('r-q9','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="r-q9-fb"></div>
+  </div>
+
+  <div class="question-card" id="r-q10">
+    <div class="q-header"><span class="q-number">Q 10</span><span class="q-type">Tone & Purpose</span></div>
+    <p class="question-text">The overall tone of the passage is best described as:</p>
+    <div class="options" id="r-q10-opts">
+      <button class="option-btn" onclick="selectOption('r-q10','A')"><span class="opt-letter">A</span> Alarmed and prescriptive</button>
+      <button class="option-btn" onclick="selectOption('r-q10','B')"><span class="opt-letter">B</span> Analytical and measured</button>
+      <button class="option-btn" onclick="selectOption('r-q10','C')"><span class="opt-letter">C</span> Satirical and dismissive</button>
+      <button class="option-btn" onclick="selectOption('r-q10','D')"><span class="opt-letter">D</span> Enthusiastic and promotional</button>
+    </div>
+    <button class="check-btn" id="r-q10-btn" onclick="checkAnswer('r-q10','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="r-q10-fb"></div>
+  </div>
+
+  <div id="reading-score-section" class="score-section">
+    <div class="score-ring">
+      <svg width="140" height="140" viewBox="0 0 140 140">
+        <circle cx="70" cy="70" r="58" fill="none" stroke="#e8e0d0" stroke-width="10"/>
+        <circle cx="70" cy="70" r="58" fill="none" stroke="#c8923a" stroke-width="10"
+          stroke-dasharray="364" stroke-dashoffset="364" id="reading-ring" stroke-linecap="round"/>
+      </svg>
+      <div class="score-text">
+        <span class="score-num" id="reading-score-num">0</span>
+        <span class="score-denom">/ 10</span>
+      </div>
+    </div>
+    <div class="score-grade" id="reading-grade"></div>
+    <div class="score-msg" id="reading-msg"></div>
+    <button class="reset-btn" onclick="resetExam('reading')">↺ Retake Exam</button>
+  </div>
+</section>
+
+<!-- ══════════════════════ EXAM 4: USE OF ENGLISH ══════════════════════ -->
+<section class="exam-section" id="use-of-english">
+  <div class="section-header">
+    <div class="section-number">04</div>
+    <div class="section-meta">
+      <span class="level-tag">C1 CAE · Use of English</span>
+      <h2>Use of English</h2>
+      <p>This section mirrors Cambridge C1 Advanced (CAE) Part 3 (word formation) and Part 4 (key word transformation). These are the most challenging sections of the exam and require deep knowledge of word patterns and paraphrase strategies.</p>
+    </div>
+  </div>
+
+  <div class="instructions">
+    <strong>Instructions:</strong> For word formation questions, type the correct form. For multiple choice, select the best option. Spelling matters — be precise!
+  </div>
+
+  <!-- UE1: Word formation -->
+  <div class="question-card" id="ue-q1">
+    <div class="q-header"><span class="q-number">Q 01</span><span class="q-type">Word Formation · Noun</span></div>
+    <p class="question-text">Use the word in capitals to form a word that fits in the gap.<br><br>
+    The project failed largely due to the ______ of the team members. <span class="blank">COMMIT</span></p>
+    <div class="options" id="ue-q1-opts">
+      <button class="option-btn" onclick="selectOption('ue-q1','A')"><span class="opt-letter">A</span> uncommitment</button>
+      <button class="option-btn" onclick="selectOption('ue-q1','B')"><span class="opt-letter">B</span> lack of commitment</button>
+      <button class="option-btn" onclick="selectOption('ue-q1','C')"><span class="opt-letter">C</span> discommitment</button>
+      <button class="option-btn" onclick="selectOption('ue-q1','D')"><span class="opt-letter">D</span> overcommitment</button>
+    </div>
+    <button class="check-btn" id="ue-q1-btn" onclick="checkAnswer('ue-q1','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="ue-q1-fb"></div>
+  </div>
+
+  <div class="question-card" id="ue-q2">
+    <div class="q-header"><span class="q-number">Q 02</span><span class="q-type">Word Formation · Adjective</span></div>
+    <p class="question-text">The professor's lecture was remarkably ______, drawing on sources from five different disciplines. <span class="blank">KNOWLEDGE</span></p>
+    <div class="options" id="ue-q2-opts">
+      <button class="option-btn" onclick="selectOption('ue-q2','A')"><span class="opt-letter">A</span> knowledgeable</button>
+      <button class="option-btn" onclick="selectOption('ue-q2','B')"><span class="opt-letter">B</span> knowing</button>
+      <button class="option-btn" onclick="selectOption('ue-q2','C')"><span class="opt-letter">C</span> knowledged</button>
+      <button class="option-btn" onclick="selectOption('ue-q2','D')"><span class="opt-letter">D</span> known</button>
+    </div>
+    <button class="check-btn" id="ue-q2-btn" onclick="checkAnswer('ue-q2','A')" disabled>Check Answer</button>
+    <div class="feedback-box" id="ue-q2-fb"></div>
+  </div>
+
+  <div class="question-card" id="ue-q3">
+    <div class="q-header"><span class="q-number">Q 03</span><span class="q-type">Key Word Transformation</span></div>
+    <p class="question-text">Rewrite the second sentence so that it means the same as the first, using the key word.<br><br>
+    <em>"Despite working hard, he didn't pass the exam."</em><br>
+    → KEY WORD: <strong>DESPITE</strong><br>
+    Which option correctly uses this structure?</p>
+    <div class="options" id="ue-q3-opts">
+      <button class="option-btn" onclick="selectOption('ue-q3','A')"><span class="opt-letter">A</span> Despite he worked hard, he didn't pass.</button>
+      <button class="option-btn" onclick="selectOption('ue-q3','B')"><span class="opt-letter">B</span> Despite working hard, he failed to pass.</button>
+      <button class="option-btn" onclick="selectOption('ue-q3','C')"><span class="opt-letter">C</span> Despite of his hard work, he didn't pass.</button>
+      <button class="option-btn" onclick="selectOption('ue-q3','D')"><span class="opt-letter">D</span> Despite to work hard, he didn't pass.</button>
+    </div>
+    <button class="check-btn" id="ue-q3-btn" onclick="checkAnswer('ue-q3','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="ue-q3-fb"></div>
+  </div>
+
+  <div class="question-card" id="ue-q4">
+    <div class="q-header"><span class="q-number">Q 04</span><span class="q-type">Open Cloze</span></div>
+    <p class="question-text">Scientists have long been ______ odds over the interpretation of this particular fossil record.</p>
+    <div class="options" id="ue-q4-opts">
+      <button class="option-btn" onclick="selectOption('ue-q4','A')"><span class="opt-letter">A</span> in</button>
+      <button class="option-btn" onclick="selectOption('ue-q4','B')"><span class="opt-letter">B</span> at</button>
+      <button class="option-btn" onclick="selectOption('ue-q4','C')"><span class="opt-letter">C</span> on</button>
+      <button class="option-btn" onclick="selectOption('ue-q4','D')"><span class="opt-letter">D</span> by</button>
+    </div>
+    <button class="check-btn" id="ue-q4-btn" onclick="checkAnswer('ue-q4','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="ue-q4-fb"></div>
+  </div>
+
+  <div class="question-card" id="ue-q5">
+    <div class="q-header"><span class="q-number">Q 05</span><span class="q-type">Key Word Transformation · Passive</span></div>
+    <p class="question-text">"Nobody has ever climbed this mountain in winter."<br>Key word: <strong>BEEN</strong><br>Which sentence is correct?</p>
+    <div class="options" id="ue-q5-opts">
+      <button class="option-btn" onclick="selectOption('ue-q5','A')"><span class="opt-letter">A</span> This mountain has never been climbed in winter.</button>
+      <button class="option-btn" onclick="selectOption('ue-q5','B')"><span class="opt-letter">B</span> This mountain never been climbed in winter.</button>
+      <button class="option-btn" onclick="selectOption('ue-q5','C')"><span class="opt-letter">C</span> This mountain is never been climbed in winter.</button>
+      <button class="option-btn" onclick="selectOption('ue-q5','D')"><span class="opt-letter">D</span> This mountain was never been climbed in winter.</button>
+    </div>
+    <button class="check-btn" id="ue-q5-btn" onclick="checkAnswer('ue-q5','A')" disabled>Check Answer</button>
+    <div class="feedback-box" id="ue-q5-fb"></div>
+  </div>
+
+  <div class="question-card" id="ue-q6">
+    <div class="q-header"><span class="q-number">Q 06</span><span class="q-type">Word Formation · Prefix</span></div>
+    <p class="question-text">The government's decision was widely regarded as ______ and lacking any long-term vision. <span class="blank">SIGHT</span></p>
+    <div class="options" id="ue-q6-opts">
+      <button class="option-btn" onclick="selectOption('ue-q6','A')"><span class="opt-letter">A</span> shortsighted</button>
+      <button class="option-btn" onclick="selectOption('ue-q6','B')"><span class="opt-letter">B</span> unsight</button>
+      <button class="option-btn" onclick="selectOption('ue-q6','C')"><span class="opt-letter">C</span> farsighted</button>
+      <button class="option-btn" onclick="selectOption('ue-q6','D')"><span class="opt-letter">D</span> misforesight</button>
+    </div>
+    <button class="check-btn" id="ue-q6-btn" onclick="checkAnswer('ue-q6','A')" disabled>Check Answer</button>
+    <div class="feedback-box" id="ue-q6-fb"></div>
+  </div>
+
+  <div class="question-card" id="ue-q7">
+    <div class="q-header"><span class="q-number">Q 07</span><span class="q-type">Open Cloze · Discourse</span></div>
+    <p class="question-text">The experiment yielded promising results; ______, further trials will be needed before approval.</p>
+    <div class="options" id="ue-q7-opts">
+      <button class="option-btn" onclick="selectOption('ue-q7','A')"><span class="opt-letter">A</span> moreover</button>
+      <button class="option-btn" onclick="selectOption('ue-q7','B')"><span class="opt-letter">B</span> however</button>
+      <button class="option-btn" onclick="selectOption('ue-q7','C')"><span class="opt-letter">C</span> therefore</button>
+      <button class="option-btn" onclick="selectOption('ue-q7','D')"><span class="opt-letter">D</span> otherwise</button>
+    </div>
+    <button class="check-btn" id="ue-q7-btn" onclick="checkAnswer('ue-q7','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="ue-q7-fb"></div>
+  </div>
+
+  <div class="question-card" id="ue-q8">
+    <div class="q-header"><span class="q-number">Q 08</span><span class="q-type">Word Formation · Verb → Noun</span></div>
+    <p class="question-text">The ______ of the new bridge has been delayed due to unexpected geological complications. <span class="blank">CONSTRUCT</span></p>
+    <div class="options" id="ue-q8-opts">
+      <button class="option-btn" onclick="selectOption('ue-q8','A')"><span class="opt-letter">A</span> constructing</button>
+      <button class="option-btn" onclick="selectOption('ue-q8','B')"><span class="opt-letter">B</span> construction</button>
+      <button class="option-btn" onclick="selectOption('ue-q8','C')"><span class="opt-letter">C</span> constructional</button>
+      <button class="option-btn" onclick="selectOption('ue-q8','D')"><span class="opt-letter">D</span> reconstruct</button>
+    </div>
+    <button class="check-btn" id="ue-q8-btn" onclick="checkAnswer('ue-q8','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="ue-q8-fb"></div>
+  </div>
+
+  <div class="question-card" id="ue-q9">
+    <div class="q-header"><span class="q-number">Q 09</span><span class="q-type">Transformation · Reported Speech</span></div>
+    <p class="question-text">"You really should stop working so hard," she told me.<br>Key word: <strong>ADVISED</strong></p>
+    <div class="options" id="ue-q9-opts">
+      <button class="option-btn" onclick="selectOption('ue-q9','A')"><span class="opt-letter">A</span> She advised me that I stop working so hard.</button>
+      <button class="option-btn" onclick="selectOption('ue-q9','B')"><span class="opt-letter">B</span> She advised me to stop working so hard.</button>
+      <button class="option-btn" onclick="selectOption('ue-q9','C')"><span class="opt-letter">C</span> She advised me stopping working so hard.</button>
+      <button class="option-btn" onclick="selectOption('ue-q9','D')"><span class="opt-letter">D</span> She advised me that I should to stop working so hard.</button>
+    </div>
+    <button class="check-btn" id="ue-q9-btn" onclick="checkAnswer('ue-q9','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="ue-q9-fb"></div>
+  </div>
+
+  <div class="question-card" id="ue-q10">
+    <div class="q-header"><span class="q-number">Q 10</span><span class="q-type">Open Cloze · Idiom</span></div>
+    <p class="question-text">The company's recovery was slow, but things finally began to turn ______ when they hired a new CEO.</p>
+    <div class="options" id="ue-q10-opts">
+      <button class="option-btn" onclick="selectOption('ue-q10','A')"><span class="opt-letter">A</span> up</button>
+      <button class="option-btn" onclick="selectOption('ue-q10','B')"><span class="opt-letter">B</span> over</button>
+      <button class="option-btn" onclick="selectOption('ue-q10','C')"><span class="opt-letter">C</span> around</button>
+      <button class="option-btn" onclick="selectOption('ue-q10','D')"><span class="opt-letter">D</span> out</button>
+    </div>
+    <button class="check-btn" id="ue-q10-btn" onclick="checkAnswer('ue-q10','C')" disabled>Check Answer</button>
+    <div class="feedback-box" id="ue-q10-fb"></div>
+  </div>
+
+  <div id="use-of-english-score-section" class="score-section">
+    <div class="score-ring">
+      <svg width="140" height="140" viewBox="0 0 140 140">
+        <circle cx="70" cy="70" r="58" fill="none" stroke="#e8e0d0" stroke-width="10"/>
+        <circle cx="70" cy="70" r="58" fill="none" stroke="#c8923a" stroke-width="10"
+          stroke-dasharray="364" stroke-dashoffset="364" id="use-of-english-ring" stroke-linecap="round"/>
+      </svg>
+      <div class="score-text">
+        <span class="score-num" id="use-of-english-score-num">0</span>
+        <span class="score-denom">/ 10</span>
+      </div>
+    </div>
+    <div class="score-grade" id="use-of-english-grade"></div>
+    <div class="score-msg" id="use-of-english-msg"></div>
+    <button class="reset-btn" onclick="resetExam('use-of-english')">↺ Retake Exam</button>
+  </div>
+</section>
+
+<!-- ══════════════════════ EXAM 5: LISTENING & VIDEO ══════════════════════ -->
+<section class="exam-section" id="listening">
+  <div class="section-header">
+    <div class="section-number">05</div>
+    <div class="section-meta">
+      <span class="level-tag">B2–C1 · Listening & Video</span>
+      <h2>Listening Comprehension & Video Resources</h2>
+      <p>This section uses a simulated listening transcript alongside curated YouTube resources for active listening practice. Read the transcript carefully as if you had heard it, then answer the questions.</p>
+    </div>
+  </div>
+
+  <div class="reading-passage">
+    <h3>Simulated Listening Transcript — Podcast Excerpt</h3>
+    <span class="passage-source">Topic: The Future of Work and Automation · Duration: approx. 4 min</span>
+    <p><strong>Host:</strong> Today we're speaking with Dr. Elaine Torres, an economist specialising in labour market trends. Dr. Torres, there's a lot of anxiety about automation. Is it justified?</p>
+    <p><strong>Dr. Torres:</strong> It's justified insofar as it's real — jobs are being displaced. But I'd push back on the narrative of catastrophe. Throughout history, automation has always eliminated some roles while creating others. The printing press put scribes out of work, but it created an entire publishing industry. The challenge today is the speed of transition, which is genuinely unprecedented.</p>
+    <p><strong>Host:</strong> You've argued that the problem isn't job loss per se, but job redistribution. Can you explain?</p>
+    <p><strong>Dr. Torres:</strong> Exactly. The real concern is the mismatch between where jobs are disappearing — routine, predictable tasks — and where new ones are being created, which tends to require higher-order cognitive skills: creativity, critical thinking, interpersonal competence. Workers displaced from manufacturing don't automatically have the skills to transition into data analytics or healthcare. That gap is the policy challenge.</p>
+    <p><strong>Host:</strong> So what's the solution?</p>
+    <p><strong>Dr. Torres:</strong> Investment in continuous learning. Not just initial education, but lifelong reskilling. Some Nordic countries have had notable success with active labour market policies — essentially, the state paying for retraining programmes. But it requires political will and, frankly, corporate responsibility. Companies that profit from automation bear some obligation to invest in workforce transitions.</p>
+  </div>
+
+  <div class="question-card" id="l-q1">
+    <div class="q-header"><span class="q-number">Q 01</span><span class="q-type">Main Idea</span></div>
+    <p class="question-text">What is Dr. Torres's overall position on automation?</p>
+    <div class="options" id="l-q1-opts">
+      <button class="option-btn" onclick="selectOption('l-q1','A')"><span class="opt-letter">A</span> It is an unmitigated catastrophe for society.</button>
+      <button class="option-btn" onclick="selectOption('l-q1','B')"><span class="opt-letter">B</span> It is concerning but not without historical precedent, and manageable.</button>
+      <button class="option-btn" onclick="selectOption('l-q1','C')"><span class="opt-letter">C</span> It will create more jobs than it destroys in the short term.</button>
+      <button class="option-btn" onclick="selectOption('l-q1','D')"><span class="opt-letter">D</span> Governments should stop companies from automating jobs.</button>
+    </div>
+    <button class="check-btn" id="l-q1-btn" onclick="checkAnswer('l-q1','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="l-q1-fb"></div>
+  </div>
+
+  <div class="question-card" id="l-q2">
+    <div class="q-header"><span class="q-number">Q 02</span><span class="q-type">Detail · Example</span></div>
+    <p class="question-text">Why does Dr. Torres mention the printing press?</p>
+    <div class="options" id="l-q2-opts">
+      <button class="option-btn" onclick="selectOption('l-q2','A')"><span class="opt-letter">A</span> To argue that scribes were treated unfairly by history</button>
+      <button class="option-btn" onclick="selectOption('l-q2','B')"><span class="opt-letter">B</span> As a historical example showing that automation creates new industries</button>
+      <button class="option-btn" onclick="selectOption('l-q2','C')"><span class="opt-letter">C</span> To show that today's automation is essentially the same as historical automation</button>
+      <button class="option-btn" onclick="selectOption('l-q2','D')"><span class="opt-letter">D</span> To prove that job displacement is always temporary</button>
+    </div>
+    <button class="check-btn" id="l-q2-btn" onclick="checkAnswer('l-q2','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="l-q2-fb"></div>
+  </div>
+
+  <div class="question-card" id="l-q3">
+    <div class="q-header"><span class="q-number">Q 03</span><span class="q-type">Vocabulary in Context</span></div>
+    <p class="question-text">The phrase "push back on" (Dr. Torres, first response) most likely means:</p>
+    <div class="options" id="l-q3-opts">
+      <button class="option-btn" onclick="selectOption('l-q3','A')"><span class="opt-letter">A</span> strongly disagree with and challenge</button>
+      <button class="option-btn" onclick="selectOption('l-q3','B')"><span class="opt-letter">B</span> physically oppose</button>
+      <button class="option-btn" onclick="selectOption('l-q3','C')"><span class="opt-letter">C</span> delay</button>
+      <button class="option-btn" onclick="selectOption('l-q3','D')"><span class="opt-letter">D</span> support reluctantly</button>
+    </div>
+    <button class="check-btn" id="l-q3-btn" onclick="checkAnswer('l-q3','A')" disabled>Check Answer</button>
+    <div class="feedback-box" id="l-q3-fb"></div>
+  </div>
+
+  <div class="question-card" id="l-q4">
+    <div class="q-header"><span class="q-number">Q 04</span><span class="q-type">Inference</span></div>
+    <p class="question-text">Dr. Torres implies that the main policy challenge is:</p>
+    <div class="options" id="l-q4-opts">
+      <button class="option-btn" onclick="selectOption('l-q4','A')"><span class="opt-letter">A</span> Slowing down the pace of automation through regulation</button>
+      <button class="option-btn" onclick="selectOption('l-q4','B')"><span class="opt-letter">B</span> Helping workers develop skills for the new jobs that automation creates</button>
+      <button class="option-btn" onclick="selectOption('l-q4','C')"><span class="opt-letter">C</span> Persuading corporations to stop replacing humans with machines</button>
+      <button class="option-btn" onclick="selectOption('l-q4','D')"><span class="opt-letter">D</span> Taxing automated companies to fund unemployment benefits</button>
+    </div>
+    <button class="check-btn" id="l-q4-btn" onclick="checkAnswer('l-q4','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="l-q4-fb"></div>
+  </div>
+
+  <div class="question-card" id="l-q5">
+    <div class="q-header"><span class="q-number">Q 05</span><span class="q-type">Speaker's Attitude</span></div>
+    <p class="question-text">When Dr. Torres says "frankly, corporate responsibility," the word "frankly" suggests:</p>
+    <div class="options" id="l-q5-opts">
+      <button class="option-btn" onclick="selectOption('l-q5','A')"><span class="opt-letter">A</span> She is about to say something controversial or understated in public discourse</button>
+      <button class="option-btn" onclick="selectOption('l-q5','B')"><span class="opt-letter">B</span> She is confused about who is responsible</button>
+      <button class="option-btn" onclick="selectOption('l-q5','C')"><span class="opt-letter">C</span> She is being sarcastic</button>
+      <button class="option-btn" onclick="selectOption('l-q5','D')"><span class="opt-letter">D</span> She is quoting from a report</button>
+    </div>
+    <button class="check-btn" id="l-q5-btn" onclick="checkAnswer('l-q5','A')" disabled>Check Answer</button>
+    <div class="feedback-box" id="l-q5-fb"></div>
+  </div>
+
+  <div class="question-card" id="l-q6">
+    <div class="q-header"><span class="q-number">Q 06</span><span class="q-type">Detail</span></div>
+    <p class="question-text">According to Dr. Torres, which type of jobs are most at risk from automation?</p>
+    <div class="options" id="l-q6-opts">
+      <button class="option-btn" onclick="selectOption('l-q6','A')"><span class="opt-letter">A</span> Jobs requiring creativity and emotional intelligence</button>
+      <button class="option-btn" onclick="selectOption('l-q6','B')"><span class="opt-letter">B</span> Jobs that involve routine and predictable tasks</button>
+      <button class="option-btn" onclick="selectOption('l-q6','C')"><span class="opt-letter">C</span> Jobs in healthcare and education</button>
+      <button class="option-btn" onclick="selectOption('l-q6','D')"><span class="opt-letter">D</span> Jobs in technology and data science</button>
+    </div>
+    <button class="check-btn" id="l-q6-btn" onclick="checkAnswer('l-q6','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="l-q6-fb"></div>
+  </div>
+
+  <div class="question-card" id="l-q7">
+    <div class="q-header"><span class="q-number">Q 07</span><span class="q-type">Vocabulary · Academic</span></div>
+    <p class="question-text">"Unprecedented" (Dr. Torres, first response) most closely means:</p>
+    <div class="options" id="l-q7-opts">
+      <button class="option-btn" onclick="selectOption('l-q7','A')"><span class="opt-letter">A</span> very fast</button>
+      <button class="option-btn" onclick="selectOption('l-q7','B')"><span class="opt-letter">B</span> never having happened before at this scale</button>
+      <button class="option-btn" onclick="selectOption('l-q7','C')"><span class="opt-letter">C</span> impossible to predict</button>
+      <button class="option-btn" onclick="selectOption('l-q7','D')"><span class="opt-letter">D</span> economically significant</button>
+    </div>
+    <button class="check-btn" id="l-q7-btn" onclick="checkAnswer('l-q7','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="l-q7-fb"></div>
+  </div>
+
+  <div class="question-card" id="l-q8">
+    <div class="q-header"><span class="q-number">Q 08</span><span class="q-type">Solution · Summary</span></div>
+    <p class="question-text">Dr. Torres's proposed solution emphasises:</p>
+    <div class="options" id="l-q8-opts">
+      <button class="option-btn" onclick="selectOption('l-q8','A')"><span class="opt-letter">A</span> A single period of education early in a person's career</button>
+      <button class="option-btn" onclick="selectOption('l-q8','B')"><span class="opt-letter">B</span> Ongoing learning and retraining throughout working life</button>
+      <button class="option-btn" onclick="selectOption('l-q8','C')"><span class="opt-letter">C</span> Universal basic income as a replacement for employment</button>
+      <button class="option-btn" onclick="selectOption('l-q8','D')"><span class="opt-letter">D</span> Restricting immigration to protect domestic jobs</button>
+    </div>
+    <button class="check-btn" id="l-q8-btn" onclick="checkAnswer('l-q8','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="l-q8-fb"></div>
+  </div>
+
+  <div class="question-card" id="l-q9">
+    <div class="q-header"><span class="q-number">Q 09</span><span class="q-type">Country Reference</span></div>
+    <p class="question-text">Which region does Dr. Torres cite as having successful labour market policies?</p>
+    <div class="options" id="l-q9-opts">
+      <button class="option-btn" onclick="selectOption('l-q9','A')"><span class="opt-letter">A</span> East Asia</button>
+      <button class="option-btn" onclick="selectOption('l-q9','B')"><span class="opt-letter">B</span> Nordic countries</button>
+      <button class="option-btn" onclick="selectOption('l-q9','C')"><span class="opt-letter">C</span> North America</button>
+      <button class="option-btn" onclick="selectOption('l-q9','D')"><span class="opt-letter">D</span> The European Union broadly</button>
+    </div>
+    <button class="check-btn" id="l-q9-btn" onclick="checkAnswer('l-q9','B')" disabled>Check Answer</button>
+    <div class="feedback-box" id="l-q9-fb"></div>
+  </div>
+
+  <div class="question-card" id="l-q10">
+    <div class="q-header"><span class="q-number">Q 10</span><span class="q-type">Critical Thinking</span></div>
+    <p class="question-text">Which of the following best summarises Dr. Torres's view on corporate responsibility?</p>
+    <div class="options" id="l-q10-opts">
+      <button class="option-btn" onclick="selectOption('l-q10','A')"><span class="opt-letter">A</span> Companies should voluntarily invest in employee retraining after automating jobs.</button>
+      <button class="option-btn" onclick="selectOption('l-q10','B')"><span class="opt-letter">B</span> Companies are the sole cause of inequality and should be nationalised.</button>
+      <button class="option-btn" onclick="selectOption('l-q10','C')"><span class="opt-letter">C</span> Companies have no role in solving the problems created by automation.</button>
+      <button class="option-btn" onclick="selectOption('l-q10','D')"><span class="opt-letter">D</span> Companies that automate should pay a special tax to the government.</button>
+    </div>
+    <button class="check-btn" id="l-q10-btn" onclick="checkAnswer('l-q10','A')" disabled>Check Answer</button>
+    <div class="feedback-box" id="l-q10-fb"></div>
+  </div>
+
+  <div id="listening-score-section" class="score-section">
+    <div class="score-ring">
+      <svg width="140" height="140" viewBox="0 0 140 140">
+        <circle cx="70" cy="70" r="58" fill="none" stroke="#e8e0d0" stroke-width="10"/>
+        <circle cx="70" cy="70" r="58" fill="none" stroke="#c8923a" stroke-width="10"
+          stroke-dasharray="364" stroke-dashoffset="364" id="listening-ring" stroke-linecap="round"/>
+      </svg>
+      <div class="score-text">
+        <span class="score-num" id="listening-score-num">0</span>
+        <span class="score-denom">/ 10</span>
+      </div>
+    </div>
+    <div class="score-grade" id="listening-grade"></div>
+    <div class="score-msg" id="listening-msg"></div>
+    <button class="reset-btn" onclick="resetExam('listening')">↺ Retake Exam</button>
+  </div>
+
+  <!-- VIDEO RESOURCES -->
+  <div class="ornament">✦ ✦ ✦</div>
+  <div class="section-header" style="margin-top:1rem">
+    <div class="section-number" style="font-size:2rem">▶</div>
+    <div class="section-meta">
+      <span class="level-tag">Reinforcement · Video Resources</span>
+      <h2>Curated YouTube Resources</h2>
+      <p>These videos are carefully selected to reinforce B2–C1 level English. Watch actively: pause, take notes, and try to predict what the speaker will say next.</p>
+    </div>
+  </div>
+
+  <div class="video-grid">
+    <a class="video-card" href="https://www.youtube.com/watch?v=bEusrD8g-dM" target="_blank">
+      <div class="video-thumb" style="background:#2c1a0e;">
+        <div class="play-icon">▶</div>
+      </div>
+      <div class="video-info">
+        <div class="video-channel">BBC Learning English</div>
+        <div class="video-title">6 Minute English: The Future of Work</div>
+        <div class="video-desc">Authentic BBC English on automation and the job market. Perfect for B2–C1 listening practice with natural pace and vocabulary.</div>
+      </div>
+    </a>
+
+    <a class="video-card" href="https://www.youtube.com/watch?v=NNnIGh9g6fA" target="_blank">
+      <div class="video-thumb" style="background:#1a2c1a;">
+        <div class="play-icon">▶</div>
+      </div>
+      <div class="video-info">
+        <div class="video-channel">TED-Ed</div>
+        <div class="video-title">How to Use Rhetorical Devices to Improve Your Writing</div>
+        <div class="video-desc">Master rhetorical devices used in C1 essays — anaphora, antithesis, chiasmus, and more. Essential for writing tasks.</div>
+      </div>
+    </a>
+
+    <a class="video-card" href="https://www.youtube.com/watch?v=JeYLPmq5vQ0" target="_blank">
+      <div class="video-thumb" style="background:#1a1a2c;">
+        <div class="play-icon">▶</div>
+      </div>
+      <div class="video-info">
+        <div class="video-channel">English with Lucy</div>
+        <div class="video-title">Advanced Grammar: Inversion</div>
+        <div class="video-desc">Clear explanations of formal inversion structures — exactly the grammar tested in C1 exams. Great for reinforcing Exam 1.</div>
+      </div>
+    </a>
+
+    <a class="video-card" href="https://www.youtube.com/watch?v=HAnw168huqA" target="_blank">
+      <div class="video-thumb" style="background:#2c2c1a;">
+        <div class="play-icon">▶</div>
+      </div>
+      <div class="video-info">
+        <div class="video-channel">TED Talk</div>
+        <div class="video-title">Barry Schwartz: The Paradox of Choice</div>
+        <div class="video-desc">The original talk by the author referenced in Reading Exam 3. Excellent for advanced comprehension and note-taking practice.</div>
+      </div>
+    </a>
+
+    <a class="video-card" href="https://www.youtube.com/watch?v=0kz5vEqdaSc" target="_blank">
+      <div class="video-thumb" style="background:#2c1a2c;">
+        <div class="play-icon">▶</div>
+      </div>
+      <div class="video-info">
+        <div class="video-channel">Cambridge English</div>
+        <div class="video-title">C1 Advanced Exam — Full Sample Test Walkthrough</div>
+        <div class="video-desc">Official Cambridge guidance on the CAE exam format, marking criteria, and tips for each paper. Must-watch for exam preparation.</div>
+      </div>
+    </a>
+
+    <a class="video-card" href="https://www.youtube.com/watch?v=nFZP8zQ2WR8" target="_blank">
+      <div class="video-thumb" style="background:#1a2c2c;">
+        <div class="play-icon">▶</div>
+      </div>
+      <div class="video-info">
+        <div class="video-channel">Espresso English</div>
+        <div class="video-title">Advanced English Vocabulary: Collocations</div>
+        <div class="video-desc">Detailed collocations practice for B2–C1 — reinforces Exam 2. Learn which adjectives, verbs, and nouns naturally go together.</div>
+      </div>
+    </a>
+  </div>
+
+  <div style="margin-top:2rem; padding:1.5rem; background:var(--cream); border:1px solid var(--border); border-radius:6px;">
+    <h3 style="font-family:'Playfair Display',serif; margin-bottom:0.8rem; font-size:1.1rem;">📌 Active Listening Techniques</h3>
+    <p style="font-size:0.9rem; line-height:1.7; color:var(--muted);">
+      <strong style="color:var(--ink);">1. Preview:</strong> Read any titles or questions first to set expectations.<br>
+      <strong style="color:var(--ink);">2. Note key words:</strong> Listen for stressed words — these carry the main meaning.<br>
+      <strong style="color:var(--ink);">3. Infer attitude:</strong> Pay attention to hedging language (<em>apparently, supposedly, I'd argue that...</em>).<br>
+      <strong style="color:var(--ink);">4. Shadow speak:</strong> Pause the video and repeat phrases to improve prosody.<br>
+      <strong style="color:var(--ink);">5. Watch twice:</strong> First for gist, then for specific detail.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<script>
+// ═══════════════════════════════════════════════
+// DATA: Feedback for each question
+// ═══════════════════════════════════════════════
+const feedbackData = {
+  // GRAMMAR
+  'g-q1': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> "Had they realized" is a formal inverted conditional — it replaces "If they had realized." This structure is very common in formal written English and in C1/C2 contexts. It signals a third conditional (past unreal) situation.',
+    wrongFeedback: {
+      A: '✗ Option A ("If they had realized") is grammatically correct but is not the form being tested. When the question leaves a blank at the start, it signals that an inverted form is expected here.',
+      C: '✗ "Have they realized" is a question form (present perfect interrogative), not a conditional. It changes the meaning completely.',
+      D: '✗ "They had realized" is just the past perfect affirmative — it cannot begin this sentence as a conditional without "if."'
+    },
+    example: '"Had the directors been aware of the risks, they would never have approved the merger." — Inversion replaces "If the directors had been aware."',
+    tip: '💡 Tip: Inverted conditionals always follow this pattern: <em>Had + subject + past participle</em> (3rd conditional) or <em>Were + subject + to + infinitive</em> (2nd conditional formal).'
+  },
+  'g-q2': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> This is a mixed conditional: the condition refers to the past ("had studied" = past), but the result refers to the present ("would be working now"). Mixed conditionals combine a 3rd conditional if-clause with a 2nd conditional result clause.',
+    wrongFeedback: {
+      A: '"Studied" creates a second conditional (unreal present/future), but "now" tells us the result is present. The past condition requires "had studied."',
+      C: '"Would study" is never used in the if-clause — this is one of the most common errors at B2 level.',
+      D: '"Studies" (present simple) creates an unreal present condition, inconsistent with "now" as a result of past study habits.'
+    },
+    example: '"If I had taken that job in Paris, I would be fluent in French by now." — Past condition + present result.',
+    tip: '💡 Tip: Mixed conditionals are a classic C1 feature. Learn to recognise the time reference in both clauses independently.'
+  },
+  'g-q3': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> "Is reported to be" is a passive reporting structure common in academic and journalistic English. The structure is: Subject + is/are + past participle of reporting verb + to + infinitive. Other examples: "is said to be," "is believed to have been," "is thought to represent."',
+    wrongFeedback: {
+      A: '"Has reported" is active voice and implies the vaccine itself did the reporting, which is illogical.',
+      C: '"Reports" is active present simple — again the vaccine cannot report anything.',
+      D: '"Was reporting" is active past continuous — changes meaning entirely and is logically incorrect.'
+    },
+    example: '"The missing documents are believed to contain sensitive financial information." — Passive reporting structure.',
+    tip: '💡 Tip: These passive reporting structures are extremely common in C1 academic writing. Memorise: say/believe/report/consider/think/understand + passive pattern.'
+  },
+  'g-q4': {
+    correct: 'A',
+    correctFeedback: '✓ <strong>Correct!</strong> After "recommend/suggest/insist/demand + that," British English uses "should + infinitive" (or bare subjunctive in American English). So "recommended that every employee should undergo" is fully correct.',
+    wrongFeedback: {
+      B: '"Must" is grammatically possible but less natural after "recommended that." "Should" is the conventional choice in formal reported recommendations.',
+      C: '"Will" in this structure implies a prediction or command, not a formal recommendation. It doesn\'t follow the subjunctive pattern.',
+      D: '"Would" is used in hypothetical or conditional contexts, not in indirect commands/recommendations.'
+    },
+    example: '"The doctor insisted that the patient should rest for at least two weeks." — Subjunctive/should after insist.',
+    tip: '💡 Tip: The verbs recommend, suggest, insist, demand, require, propose + that + subject + should + verb is a key C1 grammar pattern.'
+  },
+  'g-q5': {
+    correct: 'A',
+    correctFeedback: '✓ <strong>Correct!</strong> "It was... that..." is the classic cleft sentence structure used to emphasise a particular element. Here, it emphasises "her extraordinary dedication" as the thing that caused the promotion.',
+    wrongFeedback: {
+      B: '"There was" introduces existential sentences ("There was a problem"), not cleft sentences for emphasis.',
+      C: '"That was her extraordinary dedication that..." is not standard English — "That was" begins sentences like "That was a mistake."',
+      D: '"What was" begins a different type of cleft: "What earned her the promotion was her dedication." This is a wh-cleft, not a pseudo-cleft. While grammatically valid, the sentence structure provided doesn\'t match.'
+    },
+    example: '"It was the unexpected snowstorm that caused all the delays." — "It was + noun phrase + that + clause."',
+    tip: '💡 Tip: Cleft sentences have two types: "It-clefts" (It was X that...) and "Wh-clefts" (What happened was...). Both are C1 emphasis tools.'
+  },
+  'g-q6': {
+    correct: 'C',
+    correctFeedback: '✓ <strong>Correct!</strong> "Little did I expect..." is a negative inversion with "little" used as a negative adverb meaning "not at all/hardly." The structure requires subject-auxiliary inversion: Little + auxiliary + subject + main verb.',
+    wrongFeedback: {
+      A: '"Not only did I expect" doesn\'t fit the sentence naturally — "Not only... but also" is a correlative structure.',
+      B: '"At no point did I expect" is also grammatically correct and would also work — but "Little did I expect" is the most idiomatic choice for expressing complete surprise.',
+      D: '"Hardly ever did I expect" changes the meaning to "I rarely expected," implying habitual behaviour, which doesn\'t fit the context.'
+    },
+    example: '"Little did she know that her discovery would change the course of medical history."',
+    tip: '💡 Tip: Negative inversions: Never/Rarely/Seldom/Little/Hardly/No sooner + auxiliary + subject + verb. These give formal, literary emphasis.'
+  },
+  'g-q7': {
+    correct: 'A',
+    correctFeedback: '✓ <strong>Correct!</strong> "Must have been" expresses logical deduction about the past — we have evidence (lights on all night) and we conclude with near-certainty. This is the strongest form of past modal deduction.',
+    wrongFeedback: {
+      B: '"Should have been" expresses obligation or an expectation that wasn\'t met: "Someone should have been there (but wasn\'t)." It implies criticism, not deduction.',
+      C: '"Could be" is present tense — it speculates about now, not the past event implied by "all night."',
+      D: '"Might be" is also present and only implies weak possibility, not a logical deduction from evidence.'
+    },
+    example: '"The window was broken and the safe was empty. Someone must have broken in during the night."',
+    tip: '💡 Tip: Modal perfect for deduction: must have (near certainty) > should have (expectation) > might/could have (possibility). Only must have expresses a confident logical conclusion.'
+  },
+  'g-q8': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> "Which was" introduces a non-defining relative clause (note the commas). "That" cannot be used in non-defining relative clauses — it is only used in defining ones. Since the report is already specified, this is non-defining.',
+    wrongFeedback: {
+      A: '"That was" cannot be used in non-defining relative clauses. The commas signal that this is extra, non-essential information.',
+      C: '"Who" is used for people, not things like a report.',
+      D: '"Whose" indicates possession ("the report whose findings were..."), which changes the meaning and doesn\'t fit grammatically here.'
+    },
+    example: 'Defining: "The report that was published last week is alarming." | Non-defining: "The report, which was published last week, is alarming."',
+    tip: '💡 Tip: Commas = non-defining relative clause = must use which/who/whom, never that. No commas = defining clause = that or which both possible.'
+  },
+  'g-q9': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> "Had + object + past participle" is the causative structure meaning you arranged for someone else to do something. "She had her paintings framed" = she arranged for a framer to do it. "Got" also works causatively, but "had" is more formal.',
+    wrongFeedback: {
+      A: '"Made" in causative means to force someone: "She made him frame the paintings." The sentence structure would need an object + infinitive without to: "She made someone frame them."',
+      C: '"Let" means to allow/permit: "She let him frame the paintings." This implies permission, not arrangement.',
+      D: '"Got + object + past participle" is also causative and acceptable ("She got her paintings framed"), but in formal/exam contexts "had" is preferred.'
+    },
+    example: '"I had my hair cut yesterday." / "We need to have the heating system serviced before winter."',
+    tip: '💡 Tip: Causative have: Subject + had + object + past participle. This is extremely common at C1 level, especially in formal and professional writing.'
+  },
+  'g-q10': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> "Wish + past perfect" expresses regret about the past. Since "last year" is mentioned, the event is in the past and we are regretting not doing something. "I wish I had paid" = I regret not paying.',
+    wrongFeedback: {
+      A: '"I wish I paid" uses past simple — this structure expresses a wish about the present, not regret about the past: "I wish I paid less tax" (= I want to pay less tax now).',
+      C: '"I wish + would" expresses irritation or a desire for change in someone else\'s behaviour: "I wish you would stop interrupting."',
+      D: '"I wish I was paying" (past continuous) expresses an unreal present situation, not past regret.'
+    },
+    example: '"I wish I had studied medicine. I would have been a doctor by now." — Past regret + present consequence.',
+    tip: '💡 Tip: Wish structures: wish + past simple (unreal present), wish + past perfect (past regret), wish + would (irritation/desire for change).'
+  },
+
+  // VOCABULARY
+  'v-q1': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> "Conduct an analysis/research/a study/a survey/an experiment/an investigation" — these are all fixed academic collocations. "Conducted" is the standard verb with "analysis" in formal/academic English.',
+    wrongFeedback: {
+      A: '"Made an analysis" sounds unnatural in formal English. "Make" collocates with: a decision, a mistake, an effort, progress.',
+      C: '"Did an analysis" is informal and grammatically valid but inappropriate for academic writing.',
+      D: '"Performed an analysis" is possible but less natural than "conducted" in academic contexts. "Perform" collocates better with: an operation, a task, a role.'
+    },
+    example: '"The team conducted a comprehensive review of all available data." / "Scientists have conducted extensive trials on the new compound."',
+    tip: '💡 Tip: Key academic verb collocations: conduct (research/analysis/survey), carry out (experiment/investigation), draw (conclusion/comparison), make (observation/assumption).'
+  },
+  'v-q2': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> "Turn around" means to reverse a decline and begin improving — specifically used for businesses, situations, or careers that were failing. It perfectly describes a company recovering financially.',
+    wrongFeedback: {
+      A: '"Turn over a new leaf" means to change your behaviour or habits for the better (personal improvement), not business recovery.',
+      C: '"Turn up" means to arrive unexpectedly or to increase volume.',
+      D: '"Turn down" means to refuse or reject an offer — the opposite meaning.'
+    },
+    example: '"Under new management, the restaurant turned around completely — from near-bankruptcy to fully booked every night."',
+    tip: '💡 Tip: "Turn" phrasal verbs: turn around (reverse decline), turn up (arrive/appear), turn down (refuse/lower), turn over (flip/generate revenue), turn out (result/transpire).'
+  },
+  'v-q3': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> "Replete with" is a formal/literary adjective meaning abundantly full of something. It is commonly used in academic and critical writing. "Her speech was replete with literary allusions" is precise and sophisticated.',
+    wrongFeedback: {
+      A: '"Full of" is correct but informal — fine for conversation, but at C1 level, "replete" is far more impressive and precise.',
+      C: '"Filled with" is also grammatically correct but neutral. "Replete" implies an almost excessive or notable abundance.',
+      D: '"Loaded with" has a slightly informal or negative connotation (e.g., "loaded with problems").'
+    },
+    example: '"The professor\'s lecture was replete with historical references and contemporary examples."',
+    tip: '💡 Tip: C1 vocabulary for "full of": replete with, saturated with, abundant in, pervaded by, suffused with. These elevate formal writing significantly.'
+  },
+  'v-q4': {
+    correct: 'A',
+    correctFeedback: '✓ <strong>Correct!</strong> "Give rise to" is a formal fixed expression meaning to cause or produce something (usually a problem, debate, or situation). It collocates perfectly with "controversy."',
+    wrongFeedback: {
+      B: '"Raised up" is not a standard collocation in English. "Raise" alone works ("raised controversy"), but not "raised up."',
+      C: '"Brought up" means to mention a topic in conversation, not to cause widespread debate.',
+      D: '"Risen" is intransitive — it cannot take an object. "Controversy has risen" would be possible but changes the subject structure.'
+    },
+    example: '"The merger has given rise to serious concerns about market monopolisation." / "Her comments gave rise to considerable debate."',
+    tip: '💡 Tip: "Give rise to" is a formal alternative to "cause" or "lead to." Perfect for essays and formal writing at C1.'
+  },
+  'v-q5': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> "Corroborate" is a formal academic verb meaning to confirm or support the truth of something — typically used for theories, evidence, or findings. It is the most precise and register-appropriate choice here.',
+    wrongFeedback: {
+      A: '"Back up" is informal (phrasal verb). It\'s appropriate in conversation but not in academic writing.',
+      C: '"Prove" implies absolute certainty, which is avoided in academic writing. Scientists rarely "prove" things; they "suggest," "corroborate," or "support."',
+      D: '"Show" is acceptable but generic — at C1 level, precision is expected.'
+    },
+    example: '"These results corroborate the hypothesis proposed by Dawkins in 1976." / "The new evidence corroborates the witness\'s account."',
+    tip: '💡 Tip: Academic hedging vocabulary: corroborate, substantiate, lend credence to, reinforce, validate. These are essential for C1 academic writing.'
+  },
+  'v-q6': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> "Evasive" precisely means deliberately vague or avoiding direct answers — exactly what the sentence describes. The politician answered without revealing information — this is evasion by definition.',
+    wrongFeedback: {
+      A: '"Economical" could work in the phrase "economical with the truth" (deliberately misleading), but used alone here it simply means using few resources.',
+      C: '"Brief" only means short — it carries no implication of avoidance or concealment.',
+      D: '"Clever" is too positive — it lacks the specific connotation of deliberate evasion.'
+    },
+    example: '"The suspect\'s answers were deliberately evasive — he never gave a direct yes or no." / "Stop being evasive and tell us what happened."',
+    tip: '💡 Tip: Useful C1 vocabulary for avoidance/deception: evasive, circumspect, non-committal, ambiguous, disingenuous, duplicitous.'
+  },
+  'v-q7': {
+    correct: 'A',
+    correctFeedback: '✓ <strong>Correct!</strong> "Shed new light on" is a fixed English idiom meaning to illuminate or reveal something that was previously unclear or unknown. "New" is the fixed collocate here — not fresh, sharp, or bright.',
+    wrongFeedback: {
+      B: '"Sharp light" is not an established collocation in this idiomatic context.',
+      C: '"Fresh light" occasionally appears but is far less standard than "new light." The fixed expression is "shed new light on."',
+      D: '"Bright light" is literal (relating to physical brightness) and not idiomatic here.'
+    },
+    example: '"The recently discovered letters shed new light on the relationship between the two composers." / "This study sheds new light on the causes of the disease."',
+    tip: '💡 Tip: Light idioms: shed/throw/cast new light on = reveal; see something in a new light = change perspective; bring to light = reveal hidden information.'
+  },
+  'v-q8': {
+    correct: 'C',
+    correctFeedback: '✓ <strong>Correct!</strong> "Critical of" is the correct dependent preposition. Many adjectives have fixed preposition partners: critical of, responsible for, aware of, interested in, similar to, capable of.',
+    wrongFeedback: {
+      A: '"Critical about" is occasionally used in informal speech but "critical of" is the grammatically standard collocation.',
+      B: '"Critical at" is not a standard prepositional collocation for this adjective.',
+      D: '"Critical for" means essential or very important for something: "This agreement is critical for peace." Different meaning entirely.'
+    },
+    example: '"She has always been highly critical of the government\'s environmental policies." / "The report was critical of the safety measures in place."',
+    tip: '💡 Tip: Common dependent prepositions at C1: critical of, accused of, responsible for, famous for, guilty of, aware of, fond of, capable of, confident in/about.'
+  },
+  'v-q9': {
+    correct: 'A',
+    correctFeedback: '✓ <strong>Correct!</strong> "Highly complex" is a standard intensifier collocation. "Highly" collocates with gradable adjectives describing quality, especially in formal contexts: highly effective, highly intelligent, highly unlikely, highly recommended.',
+    wrongFeedback: {
+      B: '"Very complex" is grammatically correct but less formal and less precise than "highly complex." At C1 level, you should show range of vocabulary.',
+      C: '"Strongly complex" is not a natural collocation. "Strongly" pairs with: believe, suggest, recommend, oppose, disagree.',
+      D: '"Deeply complex" is unusual. "Deeply" collocates with: concerned, moved, troubled, rooted, flawed.'
+    },
+    example: '"The situation is highly complex and cannot be resolved overnight." / "He is highly regarded by his peers."',
+    tip: '💡 Tip: Intensifier collocations at C1: highly (recommended/effective/unlikely), deeply (concerned/moved/troubled), strongly (believe/suggest/recommend), bitterly (disappointed/cold/contested).'
+  },
+  'v-q10': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> "Bursting at the seams" is a fixed idiom meaning completely full and unable to contain more — as if something might split open. It vividly describes infrastructure that is overwhelmed.',
+    wrongFeedback: {
+      A: '"Breaking at the seams" is not the standard form of this idiom. You can "break at the seams" literally, but the set phrase uses "bursting."',
+      C: '"Cracking at the seams" is not the standard expression.',
+      D: '"Splitting at the seams" is sometimes used but "bursting" is the standard, established form.'
+    },
+    example: '"The school was bursting at the seams — classes had forty students and there was no space for more." / "The concert venue was absolutely bursting at the seams."',
+    tip: '💡 Tip: Idiomatic expressions for overcrowding: bursting at the seams, packed to the rafters, full to capacity, standing room only. These add colour to C1 writing and speaking.'
+  },
+
+  // READING
+  'r-q1': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> The central argument is that more choice leads to paradoxical dissatisfaction — from Schwartz\'s challenge to the assumption that "more choice = more satisfaction" to the practical advice about satisficers.',
+    wrongFeedback: {
+      A: 'While digital stress is mentioned, it\'s a supporting detail, not the central thesis.',
+      C: 'The text never recommends avoiding platforms — it analyses the psychological effect of their abundance.',
+      D: 'The text doesn\'t argue that scarcity was better, only that beyond a threshold, abundance has diminishing returns.'
+    },
+    example: 'Main idea questions require you to identify the thesis, not supporting examples. The thesis is typically stated in the introduction and restated in the conclusion.',
+    tip: '💡 Tip: For main idea questions, look at the first and last paragraphs. Supporting examples (printing press, Netflix) are not the main argument.'
+  },
+  'r-q2': {
+    correct: 'C',
+    correctFeedback: '✓ <strong>Correct!</strong> In context, "paralyses" means prevents action/decision-making — too many options makes people unable to choose. This is the core meaning of the paradox of choice: abundance doesn\'t free us, it stops us from acting.',
+    wrongFeedback: {
+      A: '"Frightens" is too emotional — the text is analytical, not describing fear.',
+      B: '"Confuses" is close but weaker — "paralyse" is stronger, implying complete inability to act.',
+      D: '"Overwhelms emotionally" is possible but "paralysis" specifically suggests inability to move/decide, not just emotional overload.'
+    },
+    example: 'Vocabulary-in-context questions: don\'t rely on the word alone — test each option in the sentence and ask which preserves the full meaning.',
+    tip: '💡 Tip: The word "paralyse" comes from Greek meaning "to disable." In figurative use, it always implies an inability to act or move forward.'
+  },
+  'r-q3': {
+    correct: 'C',
+    correctFeedback: '✓ <strong>Correct!</strong> Paragraph 2 describes FOMO as "a nagging sense that regardless of what they choose, something better is always just one scroll away" — this directly implies ongoing dissatisfaction after choosing.',
+    wrongFeedback: {
+      A: 'Age groups are never mentioned — this is an unsupported inference.',
+      B: 'The text doesn\'t discuss platform design intentions — it focuses on psychological effects.',
+      D: 'FOMO is described as "a defining psychological feature of contemporary life" — not limited to any single platform.'
+    },
+    example: 'Inference questions ask you to go one step beyond what is stated — but the answer must be logically supported by the text.',
+    tip: '💡 Tip: For inference questions, test each option against the text: "Does the text say or imply this? Could the opposite also be true?" If the opposite could be true, the answer is probably wrong.'
+  },
+  'r-q4': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> Paragraph 3 explicitly states: "The more options one has foregone, the more vivid and numerous these mental alternatives become, and the more they erode contentment." This is "counterfactual thinking" — imagining unchosen alternatives.',
+    wrongFeedback: {
+      A: 'Decision fatigue is mentioned in paragraph 2 but is not the explanation given in paragraph 3 for dissatisfaction.',
+      C: 'Resource waste is never mentioned in the text.',
+      D: 'The text doesn\'t claim people make worse choices — it says they feel worse about the choices they make.'
+    },
+    example: 'Detail questions refer to specific paragraphs. Always re-read the relevant paragraph before answering.',
+    tip: '💡 Tip: Paragraph 3 is key: "counterfactual thinking" = imagining "what if I had chosen differently?" This mental comparison erodes satisfaction.'
+  },
+  'r-q5': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> The writer presents the critics\' view seriously ("the problem is not choice itself but our approach to it") and concludes with their solution positively: "The solution may lie not in restricting the menu but in cultivating the wisdom..." — this is sympathetic engagement, not dismissal.',
+    wrongFeedback: {
+      A: 'If the writer were dismissive, they would challenge or refute the critics\' claims, which they don\'t.',
+      C: 'The writer presents both views clearly and confidently — no confusion.',
+      D: 'The writer doesn\'t advocate for restricting choice; they endorse the satisficer approach.'
+    },
+    example: 'Writer\'s attitude questions require attention to tone words (perhaps, may, arguably) and how the writer frames others\' ideas.',
+    tip: '💡 Tip: The writer uses "The solution, then, may lie..." — the word "may" is hedging but not dismissive. The writer is suggesting validity, not certainty.'
+  },
+  'r-q6': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> "These mental alternatives" refers directly to the "counterfactual" alternatives — the rejected options that people mentally revisit after making a choice. The previous sentence says: "The more options one has foregone..."',
+    wrongFeedback: {
+      A: 'Mental alternatives are the options NOT chosen, not the chosen option.',
+      C: 'Alternative theories are not what paragraph 3 discusses.',
+      D: 'Digital vs physical products are not relevant here.'
+    },
+    example: 'Reference questions (what does "this/these/it" refer to?) require you to find the antecedent in the previous sentence.',
+    tip: '💡 Tip: For pronoun/reference questions, always look at the sentence immediately before the reference word to find what it refers to.'
+  },
+  'r-q7': {
+    correct: 'A',
+    correctFeedback: '✓ <strong>Correct! TRUE.</strong> The text says "Psychologists once assumed that more choice invariably led to greater satisfaction. Barry Schwartz... challenged this assumption." So he contradicted/contradicted a widely-held belief. This is TRUE.',
+    wrongFeedback: {
+      B: 'FALSE would mean the text says the opposite — but it clearly states Schwartz challenged the existing assumption.',
+      C: 'NOT GIVEN means the text neither confirms nor denies it — but here the text explicitly addresses this point.'
+    },
+    example: 'TRUE/FALSE/NOT GIVEN: TRUE = text confirms it. FALSE = text contradicts it. NOT GIVEN = text doesn\'t address it at all.',
+    tip: '💡 Tip: NOT GIVEN traps students who assume logical extensions. "The text says X is good" doesn\'t mean it also says "X is better than Y" — that might be NOT GIVEN.'
+  },
+  'r-q8': {
+    correct: 'A',
+    correctFeedback: '✓ <strong>Correct!</strong> "The evidence suggests" is an academic hedging phrase — it means the writer is confident enough to claim something, but presents it as data-supported rather than absolute. It\'s cautious but not doubtful.',
+    wrongFeedback: {
+      B: 'If it were absolute proof, the writer would say "the evidence proves" or "it has been conclusively demonstrated."',
+      C: 'If doubting reliability, the writer would use phrases like "the limited evidence suggests" or "despite inconclusive data."',
+      D: '"The evidence suggests" explicitly attributes the claim to evidence, not personal opinion.'
+    },
+    example: '"Studies suggest that..." / "Research indicates..." / "Data shows..." — all are hedging phrases presenting supported but not absolute claims.',
+    tip: '💡 Tip: Academic hedging phrases: suggests, indicates, appears to, seems to, may, might, could. These show intellectual honesty and precision — essential at C1.'
+  },
+  'r-q9': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> John is a "satisficer" — he buys the first laptop that meets his requirements and doesn\'t keep searching for the "objectively best" option. The text explicitly states satisficers "report significantly higher levels of life satisfaction."',
+    wrongFeedback: {
+      A: 'Maria is a "maximiser" — the text says maximisers are less satisfied because they always wonder if they made the best choice.',
+      C: 'AI decision-making is not discussed in the text — this is a trap option.',
+      D: 'Avoiding decisions is not the same as satisficing — the satisficer makes decisions, just without excessive deliberation.'
+    },
+    example: 'Application questions test whether you can apply the text\'s concepts to new scenarios — a key C1 reading skill.',
+    tip: '💡 Tip: When applying text concepts to new examples, go back to the definition given in the text and match it precisely. "Satisficer = content with any option meeting requirements."'
+  },
+  'r-q10': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> The tone is analytical (uses data, research, psychological terms) and measured (presents multiple perspectives, hedges conclusions with "may," "suggests"). The writer doesn\'t panic or advocate strongly — they examine the issue carefully.',
+    wrongFeedback: {
+      A: '"Alarmed" would involve urgent language and calls to action — the text uses calm academic language.',
+      C: '"Satirical" would involve irony and mockery — the writer is earnest and serious.',
+      D: '"Enthusiastic and promotional" would involve positive advocacy — the writer is neutral and analytical.'
+    },
+    example: '"Analytical and measured" — key indicators: use of hedging, multiple perspectives presented, calm vocabulary, no emotional appeals.',
+    tip: '💡 Tip: Tone vocabulary: analytical (examining objectively), measured (careful, balanced), polemical (argumentative), sardonic (grimly mocking), elegiac (melancholic).'
+  },
+
+  // USE OF ENGLISH
+  'ue-q1': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> The sentence requires a noun phrase meaning "insufficient commitment." The only grammatically and semantically correct form from COMMIT is "lack of commitment" — where "commitment" is the noun form.',
+    wrongFeedback: {
+      A: '"Uncommitment" is not a real English word — "un-" prefix doesn\'t work here.',
+      C: '"Discommitment" is not a real English word — the correct prefix for the opposite would be "non-commitment" or simply "lack of commitment."',
+      D: '"Overcommitment" means being committed to too many things — the opposite of the intended meaning.'
+    },
+    example: 'Word formation: COMMIT → commitment (noun), committed (adj), uncommitted (adj), overcommitted (adj).',
+    tip: '💡 Tip: In CAE Part 3, always check: noun/verb/adjective/adverb needed, prefix needed (un-/dis-/over-/under-/mis-), suffix needed (-tion/-ness/-ment/-ity/-ous/-ive/-al).'
+  },
+  'ue-q2': {
+    correct: 'A',
+    correctFeedback: '✓ <strong>Correct!</strong> From KNOWLEDGE, the adjective "knowledgeable" is formed by adding the suffix "-able." It means having a wide range of knowledge. Note the spelling: knowledge + able = knowledgeable.',
+    wrongFeedback: {
+      B: '"Knowing" can be an adjective (a knowing smile = one suggesting secret knowledge), but it doesn\'t fit here — it means something different.',
+      C: '"Knowledged" is not a real English word.',
+      D: '"Known" is the past participle of "know" — "the professor\'s lecture was known" is logically and contextually wrong.'
+    },
+    example: 'KNOWLEDGE: knowledgeable (adj), knowledge base (noun), knowledgeably (adv).',
+    tip: '💡 Tip: Common adjective suffixes for word formation: -able/-ible (comfortable, visible), -ful (successful), -ous (ambitious), -ive (competitive), -al (educational), -ary (honorary).'
+  },
+  'ue-q3': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> "Despite" must be followed by a noun or gerund (verb+ing), NEVER by a clause with a subject and verb. "Despite working hard" = despite + gerund ✓. "Despite his hard work" = despite + noun phrase ✓.',
+    wrongFeedback: {
+      A: '"Despite he worked hard" — "despite" cannot be followed directly by a subject+verb clause. That requires "although."',
+      C: '"Despite of" is a very common error — "despite" NEVER takes "of." Only "in spite of" takes "of."',
+      D: '"Despite to work" — "despite" is not followed by "to + infinitive."'
+    },
+    example: 'CORRECT: Despite working hard / Despite his hard work / Despite the difficulties. INCORRECT: Despite he worked / Despite of working.',
+    tip: '💡 Tip: Despite = Despite + noun/gerund. Although = Although + subject + verb. "In spite of" = same as despite. "Despite of" = ALWAYS WRONG.'
+  },
+  'ue-q4': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> "Be at odds" is a fixed idiomatic expression meaning to disagree or be in conflict. The correct preposition is always "at": "Scientists have been at odds over this issue for decades."',
+    wrongFeedback: {
+      A: '"Be in odds" is not the correct fixed expression.',
+      C: '"Be on odds" is not a standard expression.',
+      D: '"Be by odds" is not correct — though "by all odds" is a different phrase.'
+    },
+    example: '"The two scientists were at odds over the interpretation of the results." / "His actions were at odds with his stated beliefs."',
+    tip: '💡 Tip: Fixed preposition expressions: at odds (with), at risk, at stake, at large, at fault, at a loss, at the mercy of. Learn these as fixed chunks.'
+  },
+  'ue-q5': {
+    correct: 'A',
+    correctFeedback: '✓ <strong>Correct!</strong> The passive voice of "Nobody has ever climbed" uses present perfect passive: "has never been climbed." Subject (mountain) + has/have + never + been + past participle.',
+    wrongFeedback: {
+      B: 'Missing auxiliary "has" — "never been climbed" without "has" is ungrammatical.',
+      C: '"Is never been" mixes present simple passive ("is climbed") with present perfect passive ("has been climbed") — this is grammatically impossible.',
+      D: '"Was never been" also incorrectly mixes tenses — past simple and present perfect cannot be combined this way.'
+    },
+    example: '"The Amazon rainforest has never been fully mapped." / "This record has never been broken."',
+    tip: '💡 Tip: Present Perfect Passive = has/have + been + past participle. Check for time expressions: "never," "ever," "already," "just," "recently" signal present perfect.'
+  },
+  'ue-q6': {
+    correct: 'A',
+    correctFeedback: '✓ <strong>Correct!</strong> "Shortsighted" means lacking foresight or the ability to consider long-term consequences. The context confirms this: "lacking any long-term vision." It\'s both literal (unable to see far) and metaphorical.',
+    wrongFeedback: {
+      B: '"Unsight" is not a real English word.',
+      C: '"Farsighted" means having good long-term vision or planning — the opposite of the meaning needed here.',
+      D: '"Misforesight" is not a real English word.'
+    },
+    example: '"The company\'s shortsighted decision to cut R&D funding led to its decline five years later."',
+    tip: '💡 Tip: Sight-related metaphors: shortsighted/myopic (lacking foresight), farsighted/visionary (good at planning), blind spot (an area you fail to see), hindsight (understanding after the fact).'
+  },
+  'ue-q7': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> "However" introduces a contrast or concession. The sentence acknowledges success ("promising results") but then introduces a limitation ("further trials needed"). A semi-colon + however indicates a contrasting idea.',
+    wrongFeedback: {
+      A: '"Moreover" adds information (in addition to). The sentence is contrasting, not adding.',
+      C: '"Therefore" indicates a consequence or result. But the second clause isn\'t a result of the first — if the results are promising, you might not expect more trials to be needed.',
+      D: '"Otherwise" means "if not" or "in other circumstances" — wrong logical relationship here.'
+    },
+    example: '"The surgery was successful; however, the patient will require months of physiotherapy." — Success acknowledged, limitation follows.',
+    tip: '💡 Tip: Discourse markers: However/Nevertheless/Nonetheless (contrast), Moreover/Furthermore/In addition (addition), Therefore/Consequently/As a result (consequence), Meanwhile/Simultaneously (time).'
+  },
+  'ue-q8': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> CONSTRUCT → construction (noun). The subject of the sentence ("The...") signals a noun is needed. "Construction" = the process of building. Common suffix: -tion/-ation added to verbs.',
+    wrongFeedback: {
+      A: '"Constructing" (gerund/present participle) can function as a noun ("Constructing the bridge..."), but "the constructing of the new bridge" sounds unnatural and overly informal.',
+      C: '"Constructional" is an adjective (constructional engineering), not the noun needed to fill this subject position.',
+      D: '"Reconstruct" is a verb meaning to rebuild — it doesn\'t fit grammatically as the subject.'
+    },
+    example: 'CONSTRUCT → construction, constructive, constructed, constructively, reconstruct, reconstruction.',
+    tip: '💡 Tip: Verb → Noun suffixes: -tion (construct→construction, educate→education), -ment (manage→management), -ance/-ence (perform→performance), -al (refuse→refusal), -ure (fail→failure).'
+  },
+  'ue-q9': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> "Advise someone to do something" — advise + object + to + infinitive. This is the standard reporting verb pattern. "She advised me to stop working so hard."',
+    wrongFeedback: {
+      A: '"Advised me that I stop" — when using "that," the structure should be "advised me that I should stop." Missing "should" makes it awkward.',
+      C: '"Advised me stopping" — after advise + object, an infinitive (not gerund) is required.',
+      D: '"Should to stop" — "should" is a modal verb and is NEVER followed by "to + infinitive." Only "should + bare infinitive."'
+    },
+    example: '"The doctor advised him to reduce his stress levels." / "They advised us not to travel during the storm."',
+    tip: '💡 Tip: Reporting verbs + object + to-infinitive: advise, tell, instruct, ask, warn, encourage, persuade, remind, invite, order. Note: suggest does NOT take this pattern (suggest doing/that someone should).'
+  },
+  'ue-q10': {
+    correct: 'C',
+    correctFeedback: '✓ <strong>Correct!</strong> "Turn around" means to reverse from decline to recovery — when things "began to turn around," they started improving after a period of difficulty. This matches the context perfectly.',
+    wrongFeedback: {
+      A: '"Turn up" means to arrive unexpectedly or to be found. "Things turned up" doesn\'t mean they improved.',
+      B: '"Turn over" means to flip or to generate revenue ("turn over £1 million"), not to recover.',
+      D: '"Turn out" means to result in or to attend an event: "It turned out well." Slightly possible but "turn around" is the more precise idiomatic expression for reversing decline.'
+    },
+    example: '"The club was facing relegation at Christmas, but they completely turned things around in the second half of the season."',
+    tip: '💡 Tip: Business/recovery idioms: turn around (reverse decline), turn the corner (start improving), bounce back (recover), get back on track (return to normal progress).'
+  },
+
+  // LISTENING
+  'l-q1': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> Dr. Torres explicitly says "I\'d push back on the narrative of catastrophe" and refers to historical precedent (the printing press), while also acknowledging the challenge of the "speed of transition." This is a nuanced, balanced position.',
+    wrongFeedback: {
+      A: 'She explicitly rejects this view: "I\'d push back on the narrative of catastrophe."',
+      C: 'She doesn\'t claim more jobs will be created in the short term — she focuses on skill mismatch.',
+      D: 'She never advocates for stopping automation — she focuses on reskilling solutions.'
+    },
+    example: 'Main idea in spoken language: listen for the speaker\'s overall message, not specific examples or statistics.',
+    tip: '💡 Tip: In listening tasks, the speaker\'s main position is often stated early and summarised at the end. Be careful: the first thing they say might be a view they then reject (as here: "it\'s justified insofar as... BUT I\'d push back").'
+  },
+  'l-q2': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> Dr. Torres uses the printing press as a historical analogy to argue that previous automation also eliminated jobs (scribes) while creating new industries (publishing). This is evidence against the "catastrophe" narrative.',
+    wrongFeedback: {
+      A: 'She doesn\'t suggest scribes were treated unfairly — the example is analytical, not sympathetic.',
+      C: 'She explicitly distinguishes today\'s automation by noting "the speed of transition... is genuinely unprecedented."',
+      D: 'She doesn\'t say job displacement is always temporary — the example is about long-term industry creation, not temporary unemployment.'
+    },
+    example: 'Speakers use analogies and examples to support an argument — identify what point the example illustrates.',
+    tip: '💡 Tip: When a speaker gives a historical example, ask: "Why did they choose this example?" It\'s always supporting the main argument or illustrating a key point.'
+  },
+  'l-q3': {
+    correct: 'A',
+    correctFeedback: '✓ <strong>Correct!</strong> "Push back on" is an informal but common expression meaning to challenge or resist a claim. Dr. Torres says "I\'d push back on the narrative of catastrophe" — meaning she is challenging/disagreeing with it.',
+    wrongFeedback: {
+      B: '"Physically oppose" is the literal meaning of "push back" — the figurative/idiomatic meaning is challenge.',
+      C: '"Delay" is not a meaning of "push back on" (though "push back" without "on" can mean to postpone).',
+      D: '"Support reluctantly" is nearly the opposite — pushback implies resistance, not support.'
+    },
+    example: '"The minister pushed back on criticism that the policy was poorly thought out." = challenged the criticism.',
+    tip: '💡 Tip: Figurative phrasal verbs in academic/professional English: push back on (challenge), drill down into (examine in detail), circle back to (return to a topic), unpack (explain in detail).'
+  },
+  'l-q4': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> Dr. Torres says: "The real concern is the mismatch between where jobs are disappearing... and where new ones are being created, which tends to require higher-order cognitive skills." The policy challenge = helping workers bridge this skills gap.',
+    wrongFeedback: {
+      A: 'She never suggests slowing automation — she focuses on adapting to it.',
+      C: 'She never suggests corporations should stop automating.',
+      D: 'Taxation is not mentioned in the transcript.'
+    },
+    example: 'Inference questions in listening: the answer is not directly stated but clearly implied by the speaker\'s logic.',
+    tip: '💡 Tip: When the speaker defines a "challenge" or "problem," the solution they later propose tells you what the real issue is from their perspective.'
+  },
+  'l-q5': {
+    correct: 'A',
+    correctFeedback: '✓ <strong>Correct!</strong> "Frankly" is a discourse marker meaning "I\'m about to say something honest that might be uncomfortable or that others avoid saying." Dr. Torres uses it to signal that corporate responsibility is something people don\'t say enough publicly.',
+    wrongFeedback: {
+      B: 'She is very clear and direct — no confusion.',
+      C: 'No irony or sarcasm is indicated — the context is serious policy discussion.',
+      D: '"Frankly" doesn\'t signal quotation — it signals personal directness.'
+    },
+    example: '"Frankly, the situation is much worse than officials are admitting." — The speaker is being more direct than is comfortable.',
+    tip: '💡 Tip: Discourse markers that signal honesty/directness: frankly, honestly, to be candid, to put it bluntly. These signal the speaker is about to say something they consider slightly bold or challenging.'
+  },
+  'l-q6': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> Dr. Torres explicitly states: "jobs are disappearing — routine, predictable tasks." These are the categories most vulnerable to automation.',
+    wrongFeedback: {
+      A: 'Jobs requiring creativity and emotional intelligence are explicitly identified as where NEW jobs are being created.',
+      C: 'Healthcare is mentioned as a destination for new jobs, not a source of displaced ones.',
+      D: 'Technology and data science are mentioned as growth areas, not at-risk sectors.'
+    },
+    example: '"Assembly line work, data entry, and basic customer service are highly susceptible to automation." — routine, predictable.',
+    tip: '💡 Tip: Detail questions in listening require careful attention to who says what and to specific categorisation language ("the ones that... are... while...").'
+  },
+  'l-q7': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> "Unprecedented" comes from "precedent" (a previous example or case). "Unprecedented" = having no previous example. Dr. Torres uses it to say the speed of today\'s automation is unlike anything in history.',
+    wrongFeedback: {
+      A: '"Very fast" captures part of the meaning but misses the key idea that this speed has never occurred before.',
+      C: '"Impossible to predict" is not what unprecedented means — it refers to uniqueness, not unpredictability.',
+      D: '"Economically significant" is not implied by "unprecedented."'
+    },
+    example: '"The scale of the flooding was unprecedented in the region\'s recorded history." = had never happened before at this scale.',
+    tip: '💡 Tip: un- (prefix = not) + precedented (from precedent = a previous case). Synonyms: unparalleled, unrivalled, without parallel, unheard-of.'
+  },
+  'l-q8': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> Dr. Torres explicitly says "Investment in continuous learning. Not just initial education, but lifelong reskilling." — This emphasises ongoing, throughout-career learning, not just one initial education period.',
+    wrongFeedback: {
+      A: 'She explicitly contrasts "initial education" with the broader need for "lifelong reskilling."',
+      C: 'Universal Basic Income is not mentioned in the transcript.',
+      D: 'Immigration restrictions are not mentioned in the transcript.'
+    },
+    example: '"Continuous professional development" (CPD), "lifelong learning," "upskilling/reskilling" — key terms in modern labour market policy.',
+    tip: '💡 Tip: "Not just X, but Y" is a structure that contrasts something narrow (X = initial education) with something broader (Y = lifelong reskilling). The important part is Y.'
+  },
+  'l-q9': {
+    correct: 'B',
+    correctFeedback: '✓ <strong>Correct!</strong> Dr. Torres specifically says "Some Nordic countries have had notable success with active labour market policies." Nordic countries = Scandinavia (Denmark, Sweden, Norway, Finland, Iceland).',
+    wrongFeedback: {
+      A: 'East Asia is not mentioned in the transcript.',
+      C: 'North America is not cited as a successful example.',
+      D: 'The EU as a whole is not mentioned — only Nordic countries specifically.'
+    },
+    example: 'Nordic labour market models (flexicurity) combine flexible employment laws with strong retraining safety nets — a widely studied approach.',
+    tip: '💡 Tip: For detail questions about specific facts (who/where/when/what), always go back to the specific section of the transcript. Don\'t rely on general knowledge.'
+  },
+  'l-q10': {
+    correct: 'A',
+    correctFeedback: '✓ <strong>Correct!</strong> Dr. Torres says companies "bear some obligation to invest in workforce transitions." This is essentially saying they should voluntarily invest — she frames it as a moral/professional obligation, not a legal requirement.',
+    wrongFeedback: {
+      B: 'She doesn\'t describe companies as "the sole cause" or advocate nationalisation — she takes a measured, pragmatic view.',
+      C: '"No role" contradicts her explicit statement that they "bear some obligation."',
+      D: 'A specific tax is never mentioned — she focuses on investment in workforce transitions, not taxation.'
+    },
+    example: '"Companies that benefit from a change bear some responsibility for managing its consequences." — This is Dr. Torres\'s position in summary.',
+    tip: '💡 Tip: "Bearing an obligation" and "having a responsibility" are moral language — they imply an ethical duty without necessarily implying legal enforcement.'
+  }
+};
+
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+const examScores = {};
+const examCompleted = {};
+const selections = {};
+
+const examQuestions = {
+  grammar: ['g-q1','g-q2','g-q3','g-q4','g-q5','g-q6','g-q7','g-q8','g-q9','g-q10'],
+  vocabulary: ['v-q1','v-q2','v-q3','v-q4','v-q5','v-q6','v-q7','v-q8','v-q9','v-q10'],
+  reading: ['r-q1','r-q2','r-q3','r-q4','r-q5','r-q6','r-q7','r-q8','r-q9','r-q10'],
+  'use-of-english': ['ue-q1','ue-q2','ue-q3','ue-q4','ue-q5','ue-q6','ue-q7','ue-q8','ue-q9','ue-q10'],
+  listening: ['l-q1','l-q2','l-q3','l-q4','l-q5','l-q6','l-q7','l-q8','l-q9','l-q10']
+};
+
+// ═══════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════
+function showTab(id) {
+  document.querySelectorAll('.exam-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ═══════════════════════════════════════════════
+// OPTION SELECTION
+// ═══════════════════════════════════════════════
+function selectOption(qId, letter) {
+  const opts = document.querySelectorAll(`#${qId}-opts .option-btn`);
+  opts.forEach(btn => btn.classList.remove('selected'));
+  const letters = ['A','B','C','D'];
+  const idx = letters.indexOf(letter);
+  if (opts[idx]) opts[idx].classList.add('selected');
+  selections[qId] = letter;
+  document.getElementById(`${qId}-btn`).disabled = false;
+}
+
+// ═══════════════════════════════════════════════
+// CHECK ANSWER
+// ═══════════════════════════════════════════════
+function checkAnswer(qId, correctLetter) {
+  const selected = selections[qId];
+  if (!selected) return;
+
+  const fb = feedbackData[qId];
+  const opts = document.querySelectorAll(`#${qId}-opts .option-btn`);
+  const letters = ['A','B','C','D'];
+
+  // Disable all options
+  opts.forEach((btn, i) => {
+    btn.disabled = true;
+    const l = letters[i];
+    if (l === correctLetter) btn.classList.add('correct');
+    else if (l === selected && selected !== correctLetter) btn.classList.add('wrong');
+  });
+
+  // Show feedback
+  const fbBox = document.getElementById(`${qId}-fb`);
+  const isCorrect = selected === correctLetter;
+
+  let html = '';
+  if (isCorrect) {
+    html = `<div class="fb-title">✓ Correct</div>${fb.correctFeedback}`;
+    if (fb.example) html += `<div class="fb-example">${fb.example}</div>`;
+    if (fb.tip) html += `<div class="fb-tip">${fb.tip}</div>`;
+    fbBox.className = 'feedback-box show fb-correct';
+  } else {
+    const wrongMsg = fb.wrongFeedback && fb.wrongFeedback[selected]
+      ? fb.wrongFeedback[selected]
+      : '✗ That\'s not quite right.';
+    html = `<div class="fb-title">✗ Incorrect — The correct answer is <strong>${correctLetter}</strong></div>${wrongMsg}`;
+    html += `<div class="fb-example" style="margin-top:0.6rem"><strong>Correct explanation:</strong> ${fb.correctFeedback}</div>`;
+    if (fb.example) html += `<div class="fb-example">${fb.example}</div>`;
+    if (fb.tip) html += `<div class="fb-tip">${fb.tip}</div>`;
+    fbBox.className = 'feedback-box show fb-wrong';
+  }
+
+  fbBox.innerHTML = html;
+  document.getElementById(`${qId}-btn`).disabled = true;
+
+  // Track score per exam
+  const examId = getExamId(qId);
+  if (!examScores[examId]) examScores[examId] = { score: 0, answered: 0 };
+  examScores[examId].answered++;
+  if (isCorrect) examScores[examId].score++;
+
+  // Check if exam complete
+  const qs = examQuestions[examId];
+  if (examScores[examId].answered === qs.length) {
+    setTimeout(() => showExamScore(examId), 400);
+  }
+}
+
+function getExamId(qId) {
+  if (qId.startsWith('g-')) return 'grammar';
+  if (qId.startsWith('v-')) return 'vocabulary';
+  if (qId.startsWith('r-')) return 'reading';
+  if (qId.startsWith('ue-')) return 'use-of-english';
+  if (qId.startsWith('l-')) return 'listening';
+}
+
+// ═══════════════════════════════════════════════
+// SHOW SCORE
+// ═══════════════════════════════════════════════
+function showExamScore(examId) {
+  const sc = examScores[examId];
+  const s = sc.score;
+  const scoreSection = document.getElementById(`${examId}-score-section`);
+  scoreSection.classList.add('show');
+
+  document.getElementById(`${examId}-score-num`).textContent = s;
+
+  // Animate ring
+  const ring = document.getElementById(`${examId}-ring`);
+  const circumference = 364;
+  const offset = circumference - (s / 10) * circumference;
+  setTimeout(() => {
+    ring.style.transition = 'stroke-dashoffset 0.8s ease';
+    ring.style.strokeDashoffset = offset;
+  }, 100);
+
+  // Grade and message
+  let grade, msg, color;
+  if (s >= 9) { grade = 'Outstanding'; msg = 'Exceptional performance — you are already operating at C1+ level for this skill.'; color = '#2e7d52'; }
+  else if (s >= 7) { grade = 'Proficient'; msg = 'Strong C1 performance. Review the questions you missed and focus on the explanations for further refinement.'; color = '#c8923a'; }
+  else if (s >= 5) { grade = 'Developing'; msg = 'Solid B2 performance with clear areas for growth. Read all explanations carefully and note patterns in your errors.'; color = '#1a4a7a'; }
+  else { grade = 'Needs Practice'; msg = 'This area needs focused attention. Re-read all feedback, especially the tips and examples, before retaking.'; color = '#b03a2e'; }
+
+  const gradeEl = document.getElementById(`${examId}-grade`);
+  gradeEl.textContent = grade;
+  gradeEl.style.color = color;
+  document.getElementById(`${examId}-msg`).textContent = msg;
+
+  // Update overall progress
+  examCompleted[examId] = s;
+  updateOverallProgress();
+
+  scoreSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ═══════════════════════════════════════════════
+// RESET
+// ═══════════════════════════════════════════════
+function resetExam(examId) {
+  const qs = examQuestions[examId];
+  qs.forEach(qId => {
+    const opts = document.querySelectorAll(`#${qId}-opts .option-btn`);
+    opts.forEach(btn => {
+      btn.classList.remove('selected','correct','wrong');
+      btn.disabled = false;
+    });
+    const fb = document.getElementById(`${qId}-fb`);
+    if (fb) { fb.className = 'feedback-box'; fb.innerHTML = ''; }
+    const btn = document.getElementById(`${qId}-btn`);
+    if (btn) btn.disabled = true;
+    delete selections[qId];
+  });
+
+  delete examScores[examId];
+  delete examCompleted[examId];
+
+  const ss = document.getElementById(`${examId}-score-section`);
+  ss.classList.remove('show');
+  const ring = document.getElementById(`${examId}-ring`);
+  if (ring) ring.style.strokeDashoffset = 364;
+
+  updateOverallProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ═══════════════════════════════════════════════
+// OVERALL PROGRESS
+// ═══════════════════════════════════════════════
+function updateOverallProgress() {
+  const total = Object.keys(examCompleted).length;
+  const totalScore = Object.values(examCompleted).reduce((a,b) => a+b, 0);
+  const maxPossible = total * 10;
+
+  document.getElementById('overall-progress').innerHTML = `<strong>${total} / 5 exams</strong>`;
+  document.getElementById('overall-bar').style.width = `${(total/5)*100}%`;
+
+  if (total > 0) {
+    const pct = Math.round((totalScore / maxPossible) * 100);
+    document.getElementById('total-score').innerHTML = `<strong>${totalScore} / ${maxPossible} (${pct}%)</strong>`;
+  }
+
+  document.getElementById('dash-completed').textContent = total;
+  if (total > 0) {
+    const best = Math.max(...Object.values(examCompleted));
+    document.getElementById('dash-best').textContent = `${best}/10`;
+  }
+}
+</script>
+</body>
+</html>
